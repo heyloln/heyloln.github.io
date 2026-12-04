@@ -2036,4 +2036,469 @@ console.info(
 
 </script>
 <!-- End of V.012 -->
+
+<!-- =====================================
+     LoLN V.013
+     Little Conversations
+     ===================================== -->
+
+<style>
+
+/* =====================================
+   Consistent hand-drawn icons
+   ===================================== */
+
+.menu img[data-ink-ready="true"] {
+  filter: none !important;
+}
+
+/* =====================================
+   iMessage-inspired speech bubbles
+   ===================================== */
+
+.speech {
+  position: absolute;
+  z-index: 12;
+
+  top: 19px;
+  right: auto;
+  left: auto;
+
+  width: max-content;
+  max-width: 78px;
+
+  padding: 7px 9px;
+
+  background: #fff9e8;
+  color: #40271c;
+
+  font-family:
+    Helvetica,
+    Arial,
+    sans-serif;
+
+  font-size: 7.5px;
+  font-weight: 400;
+  font-style: normal;
+
+  line-height: 1.45;
+  text-align: left;
+
+  overflow-wrap: break-word;
+
+  border: 0;
+  border-radius: 11px;
+
+  box-shadow:
+    0 1.5px 3px rgba(64,39,28,.10);
+
+  transform: none;
+
+  pointer-events: none;
+}
+
+/* Bubble on the left */
+
+.speech.bubble-left {
+  left: 40px;
+  right: auto;
+
+  transform-origin: bottom right;
+}
+
+/* Bubble on the right */
+
+.speech.bubble-right {
+  right: 40px;
+  left: auto;
+
+  transform-origin: bottom left;
+}
+
+/* iMessage-style curved tail */
+
+.speech::before {
+  content: "";
+
+  position: absolute;
+
+  bottom: -3px;
+
+  width: 10px;
+  height: 12px;
+
+  background: #fff9e8;
+}
+
+.speech::after {
+  content: "";
+
+  position: absolute;
+
+  bottom: -4px;
+
+  width: 11px;
+  height: 13px;
+
+  background: transparent;
+}
+
+.speech.bubble-left::before {
+  right: -3px;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 2px;
+  clip-path: polygon(
+    0 0, 65% 0, 65% 45%,
+    75% 70%, 100% 100%, 45% 95%,
+    15% 70%, 0 40%
+  );
+}
+
+.speech.bubble-left::after {
+  right: -10px;
+}
+
+.speech.bubble-right::before {
+  left: -3px;
+  border-bottom-right-radius: 10px;
+  border-bottom-left-radius: 2px;
+  clip-path: polygon(
+    100% 0, 35% 0, 35% 45%,
+    25% 70%, 0 100%, 55% 95%,
+    85% 70%, 100% 40%
+  );
+}
+
+.speech.bubble-right::after {
+  left: -10px;
+}
+
+/* Soft iMessage-style appearance */
+
+.speech.bubble-pop {
+  animation: littleBubblePop
+    .3s cubic-bezier(.2,.8,.3,1.2)
+    both;
+}
+
+@keyframes littleBubblePop {
+
+  0% {
+    opacity: 0;
+    transform:
+      translateY(3px)
+      scale(.85);
+  }
+
+  100% {
+    opacity: 1;
+    transform:
+      translateY(0)
+      scale(1);
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .speech.bubble-pop {
+    animation: none !important;
+  }
+
+}
+
+</style>
+
+<script>
+
+(function () {
+
+  /* =====================================
+     Part 01
+     Generate consistent icon strokes
+     ===================================== */
+
+  function prepareIcon(img) {
+
+    if (img.dataset.inkReady === 'true') {
+      return;
+    }
+
+    if (!img.naturalWidth ||
+        !img.naturalHeight) {
+      return;
+    }
+
+    try {
+
+      /*
+        Render at 4x master resolution.
+        Stroke expansion is baked into
+        the generated PNG pixels.
+      */
+
+      const resolution = 4;
+
+      const width = 33 * resolution;
+      const height = 27 * resolution;
+
+      const padding = 3;
+
+      /*
+        Stroke thickness:
+        2 pixels at 4x resolution
+        = 0.5 master pixels.
+      */
+
+      const radius = 2;
+
+      const canvas =
+        document.createElement('canvas');
+
+      canvas.width = width;
+      canvas.height = height;
+
+      const ctx =
+        canvas.getContext('2d');
+
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+
+      const ratio = Math.min(
+
+        (width - padding * 2)
+          / img.naturalWidth,
+
+        (height - padding * 2)
+          / img.naturalHeight
+
+      );
+
+      const drawWidth =
+        img.naturalWidth * ratio;
+
+      const drawHeight =
+        img.naturalHeight * ratio;
+
+      ctx.drawImage(
+
+        img,
+
+        (width - drawWidth) / 2,
+        (height - drawHeight) / 2,
+
+        drawWidth,
+        drawHeight
+
+      );
+
+      const source =
+        ctx.getImageData(
+          0, 0, width, height
+        );
+
+      const result =
+        ctx.createImageData(
+          width, height
+        );
+
+      const pixels = source.data;
+      const output = result.data;
+
+      /* Expand visible pixels */
+
+      for (let y = 0; y < height; y++) {
+
+        for (let x = 0; x < width; x++) {
+
+          const index =
+            (y * width + x) * 4;
+
+          let bestIndex = index;
+
+          let bestAlpha =
+            pixels[index + 3];
+
+          for (
+            let dy = -radius;
+            dy <= radius;
+            dy++
+          ) {
+
+            for (
+              let dx = -radius;
+              dx <= radius;
+              dx++
+            ) {
+
+              if (
+                dx * dx + dy * dy >
+                radius * radius
+              ) {
+                continue;
+              }
+
+              const nx = x + dx;
+              const ny = y + dy;
+
+              if (
+                nx < 0 || nx >= width ||
+                ny < 0 || ny >= height
+              ) {
+                continue;
+              }
+
+              const neighbor =
+                (ny * width + nx) * 4;
+
+              const alpha =
+                pixels[neighbor + 3];
+
+              if (alpha > bestAlpha) {
+
+                bestAlpha = alpha;
+                bestIndex = neighbor;
+
+              }
+
+            }
+
+          }
+
+          output[index] =
+            pixels[bestIndex];
+
+          output[index + 1] =
+            pixels[bestIndex + 1];
+
+          output[index + 2] =
+            pixels[bestIndex + 2];
+
+          output[index + 3] =
+            bestAlpha;
+
+        }
+
+      }
+
+      ctx.putImageData(result, 0, 0);
+
+      const generatedPNG =
+        canvas.toDataURL('image/png');
+
+      img.dataset.inkReady = 'true';
+
+      img.src = generatedPNG;
+
+    } catch (error) {
+
+      /*
+        Keep the original image and
+        existing filter if unavailable.
+      */
+
+      console.warn(
+        'LoLN icon enhancement:',
+        error
+      );
+
+    }
+
+  }
+
+  document.querySelectorAll(
+    '.menu img'
+  ).forEach(img => {
+
+    if (img.complete && img.naturalWidth) {
+
+      prepareIcon(img);
+
+    } else {
+
+      img.addEventListener(
+
+        'load',
+
+        function () {
+          prepareIcon(img);
+        },
+
+        { once: true }
+
+      );
+
+    }
+
+  });
+
+  /* =====================================
+     Part 02
+     Little bear's conversations
+     ===================================== */
+
+  const originalTalkToBear =
+    window.talkToBear;
+
+  const speech =
+    document.getElementById('speech');
+
+  if (
+    typeof originalTalkToBear
+      === 'function' &&
+    speech
+  ) {
+
+    window.talkToBear = function () {
+
+      /* Randomly choose left or right */
+
+      const isLeft =
+        Math.random() < 0.5;
+
+      speech.classList.remove(
+
+        'bubble-left',
+        'bubble-right',
+        'bubble-pop'
+
+      );
+
+      speech.classList.add(
+
+        isLeft
+          ? 'bubble-left'
+          : 'bubble-right'
+
+      );
+
+      /*
+        Preserve the original quotes,
+        language switching, bear animation
+        and automatic bubble dismissal.
+      */
+
+      originalTalkToBear();
+
+      /* Restart the bubble animation */
+
+      void speech.offsetWidth;
+
+      speech.classList.add(
+        'bubble-pop'
+      );
+
+    };
+
+  }
+
+})();
+
+console.info(
+  'LoLN V.013 — Little Conversations'
+);
+
+</script>
+
+<!-- End of V.013 -->
 </html>
