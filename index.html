@@ -9,6 +9,12 @@
 <title>Hey, LoLN!</title>
 
 <style>
+
+/* ==================================
+   LoLN V.003
+   The Little Room of LoLN
+   ================================== */
+
 :root {
   --ink: #40271c;
   --paper: #fff9e8;
@@ -18,7 +24,9 @@
   --green: #c6cf8e;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -32,44 +40,65 @@ button, a, input {
   -webkit-tap-highlight-color: transparent;
 }
 
-button { cursor: pointer; }
+button {
+  cursor: pointer;
+}
 
-button:focus-visible, a:focus-visible {
+button:focus-visible,
+a:focus-visible {
   outline: 3px solid #bd2248;
   outline-offset: 4px;
 }
 
+[hidden] {
+  display: none !important;
+}
+
+/* ==================================
+   Main layout
+   ================================== */
+
 .room {
+  position: relative;
+  isolation: isolate;
   min-height: 100svh;
-  width: min(100%, 480px);
+  width: min(100%, 460px);
   margin: auto;
-  padding: 20px 25px 16px;
+  padding: 28px 25px 18px;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 
-/* Brand introduction */
+/* ==================================
+   Welcome note
+   ================================== */
 
 .welcome {
   position: relative;
-  padding: 23px 22px 18px;
+  z-index: 1;
+  padding: 23px 22px 24px;
   background: var(--paper);
-  box-shadow: 4px 5px 0 #24130935;
-  transform: rotate(-1.5deg);
+  box-shadow: 3px 4px 0 #24130922;
+  transform: rotate(-1.8deg);
   border-radius: 2px 3px 5px 2px;
 }
 
 .welcome::before {
   content: "";
   position: absolute;
-  width: 92px;
-  height: 24px;
+  width: 82px;
+  height: 22px;
   background: #efb2c6d9;
-  top: -12px;
-  left: calc(50% - 46px);
+  top: -11px;
+  left: calc(50% - 41px);
   transform: rotate(4deg);
-  clip-path: polygon(2% 0, 100% 4%, 97% 100%, 0 95%);
+  clip-path: polygon(
+    2% 0,
+    100% 4%,
+    97% 100%,
+    0 95%
+  );
 }
 
 .topline {
@@ -81,22 +110,23 @@ button:focus-visible, a:focus-visible {
 
 .eyebrow {
   font-size: 9px;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
 }
 
 .languages {
   display: flex;
-  gap: 6px;
+  gap: 7px;
 }
 
 .languages button {
   background: none;
   border: 0;
-  padding: 5px 3px;
-  font-size: 10px;
+  padding: 8px 4px;
+  min-height: 32px;
+  font-size: 11px;
   color: var(--ink);
-  opacity: .55;
+  opacity: .65;
 }
 
 .languages button.active {
@@ -105,66 +135,74 @@ button:focus-visible, a:focus-visible {
   text-underline-offset: 4px;
 }
 
-/* Crop the transparent space around the handwritten logo */
+/* Handwritten brand title */
 
 .brand-title {
   position: relative;
   overflow: hidden;
   width: 100%;
-  aspect-ratio: 4.4 / 1;
-  margin: 9px 0 8px;
+  aspect-ratio: 4.2 / 1;
+  margin: 7px 0 9px;
 }
 
 .brand-title img {
   position: absolute;
-  width: 108%;
+  width: 109%;
   height: auto;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
+
+  filter:
+    drop-shadow(0.4px 0 #40271c)
+    drop-shadow(-0.4px 0 #40271c)
+    drop-shadow(0 0.4px #40271c)
+    drop-shadow(0 -0.4px #40271c);
 }
 
 .tagline {
   font-family: Georgia, serif;
   font-style: italic;
   font-size: 15px;
-  margin: 7px 0 13px;
+  margin: 5px 0 12px;
 }
 
 .intro {
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 1.7;
   margin: 0 0 10px;
 }
 
 .belief {
   font-size: 12px;
-  margin: 10px 0 5px;
+  line-height: 1.5;
+  margin: 10px 0 4px;
 }
 
 .slogan {
   font-family: Georgia, serif;
   font-style: italic;
-  font-size: 22px;
-  margin: 5px 0 0;
+  font-size: 19px;
+  line-height: 1.3;
+  margin: 4px 0 0;
 }
 
-[hidden] {
-  display: none !important;
-}
-
-/* The little bear */
+/* ==================================
+   The little bear
+   ================================== */
 
 .bear-area {
   position: relative;
+  z-index: 3;
   width: 100%;
-  height: clamp(175px, 25svh, 265px);
-  margin: 5px 0 0;
+  height: clamp(210px, 27svh, 280px);
+  margin-top: -9px;
+  margin-bottom: 7px;
 }
 
 .bear-button {
   position: absolute;
-  width: min(83%, 300px);
+  width: min(85%, 305px);
   aspect-ratio: 1.12 / 1;
   top: 50%;
   left: 50%;
@@ -183,15 +221,23 @@ button:focus-visible, a:focus-visible {
   left: 50%;
   transform: translate(-50%, -50%);
   animation: breathe 5s ease-in-out infinite;
+  pointer-events: none;
 }
 
 @keyframes breathe {
+
   0%, 100% {
-    transform: translate(-50%, -50%) rotate(-2deg);
+    transform:
+      translate(-50%, -50%)
+      rotate(-2deg);
   }
+
   50% {
-    transform: translate(-50%, -52%) rotate(2deg);
+    transform:
+      translate(-50%, -51%)
+      rotate(2deg);
   }
+
 }
 
 .bear-button.bounce img {
@@ -199,56 +245,76 @@ button:focus-visible, a:focus-visible {
 }
 
 @keyframes bounce {
+
   0%, 100% {
     transform: translate(-50%, -50%);
   }
+
   40% {
-    transform: translate(-50%, -56%) rotate(-7deg) scale(1.04);
+    transform:
+      translate(-50%, -54%)
+      rotate(-5deg)
+      scale(1.02);
   }
+
   70% {
-    transform: translate(-50%, -50%) rotate(5deg);
+    transform:
+      translate(-50%, -50%)
+      rotate(4deg);
   }
+
 }
+
+/* Bear's little thoughts */
 
 .speech {
   position: absolute;
-  top: 0;
+  z-index: 5;
+  top: 4px;
   right: -5px;
   max-width: 180px;
   background: var(--paper);
-  padding: 10px 13px;
+  padding: 11px 14px;
   font-family: Georgia, serif;
   font-style: italic;
   font-size: 13px;
+  line-height: 1.4;
   border-radius: 12px 14px 12px 3px;
   box-shadow: 2px 3px 0 #40271c33;
   transform: rotate(3deg);
-  z-index: 2;
   pointer-events: none;
 }
 
-/* Hand-drawn navigation */
+/* ==================================
+   Hand-drawn navigation
+   ================================== */
 
 .menu {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px 13px;
+  gap: 12px 14px;
 }
 
 .menu button {
-  min-height: 85px;
-  padding: 9px 6px 12px;
+  min-height: 100px;
+  padding: 10px 6px 9px;
   border: 0;
-  border-radius: 2px 5px 3px 4px;
+  border-radius: 2px 4px 2px 5px;
   background: var(--paper);
   color: var(--ink);
-  box-shadow: 3px 4px 0 #40271c40;
-  transition: transform .2s, box-shadow .2s;
+  box-shadow: 2px 3px 0 #40271c22;
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 4px;
+
+  transition:
+    transform .2s,
+    box-shadow .2s;
 }
 
 .menu button:nth-child(1) {
@@ -272,31 +338,47 @@ button:focus-visible, a:focus-visible {
 }
 
 .menu button:hover {
-  transform: translateY(-4px) rotate(0deg);
-  box-shadow: 4px 7px 0 #40271c40;
+  transform: translateY(-3px) rotate(0);
+  box-shadow: 3px 4px 0 #40271c30;
 }
 
 .menu button:active {
   transform: scale(.97);
 }
 
+/* Larger artwork, smaller labels */
+
 .menu img {
-  width: 50px;
-  height: 43px;
+  display: block;
+  width: 78px;
+  height: 61px;
   object-fit: contain;
+
+  filter:
+    drop-shadow(0.45px 0 #40271c)
+    drop-shadow(-0.45px 0 #40271c)
+    drop-shadow(0 0.25px #40271c)
+    drop-shadow(0 -0.25px #40271c);
 }
 
 .menu span {
   font-family: Georgia, serif;
   font-style: italic;
-  font-size: clamp(12px, 3.6vw, 16px);
-  line-height: 1.2;
+  font-size: 12px;
+  font-weight: normal;
+  letter-spacing: .1px;
+  line-height: 1.3;
 }
 
+/* ==================================
+   Footer
+   ================================== */
+
 footer {
+  position: relative;
   align-self: center;
   margin-top: 18px;
-  padding: 6px 12px;
+  padding: 6px 10px;
   background: #40271cdd;
   color: var(--paper);
   text-align: center;
@@ -305,7 +387,9 @@ footer {
   transform: rotate(-1deg);
 }
 
-/* Little popup windows */
+/* ==================================
+   Little popup windows
+   ================================== */
 
 dialog {
   width: min(91vw, 550px);
@@ -317,6 +401,7 @@ dialog {
   background: var(--paper);
   color: var(--ink);
   box-shadow: 6px 7px 0 #20120950;
+  overscroll-behavior: contain;
 }
 
 dialog[open] {
@@ -324,14 +409,17 @@ dialog[open] {
 }
 
 @keyframes appear {
+
   from {
     opacity: 0;
     transform: translateY(12px) scale(.97);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
+
 }
 
 dialog::backdrop {
@@ -345,8 +433,8 @@ body.modal-open {
 
 .close {
   float: right;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border: 0;
   background: #40271c0d;
   color: var(--ink);
@@ -357,31 +445,35 @@ body.modal-open {
 }
 
 .dialog-icon {
-  width: 64px;
-  height: 55px;
+  width: 75px;
+  height: 65px;
   object-fit: contain;
   display: block;
   margin-bottom: 12px;
+
+  filter:
+    drop-shadow(0.4px 0 #40271c)
+    drop-shadow(-0.4px 0 #40271c);
 }
 
 dialog h2 {
   font-family: Georgia, serif;
   font-style: italic;
   font-weight: normal;
-  font-size: 29px;
+  font-size: 26px;
   margin: 8px 0 14px;
 }
 
 dialog h3 {
   font-family: Georgia, serif;
-  font-size: 19px;
+  font-size: 17px;
   font-weight: normal;
   margin: 24px 0 10px;
 }
 
 dialog p {
   font-size: 14px;
-  line-height: 1.65;
+  line-height: 1.7;
 }
 
 .artwork {
@@ -391,6 +483,10 @@ dialog p {
   margin: 10px 0;
   border-radius: 2px;
 }
+
+/* ==================================
+   Everyday Goods
+   ================================== */
 
 .goods {
   display: grid;
@@ -420,7 +516,7 @@ dialog p {
 
 .product small {
   display: block;
-  font-size: 10px;
+  font-size: 11px;
   margin-top: 6px;
   line-height: 1.5;
 }
@@ -432,6 +528,10 @@ dialog p {
   flex-direction: column;
   justify-content: center;
 }
+
+/* ==================================
+   Links & notes
+   ================================== */
 
 .link {
   display: block;
@@ -461,42 +561,86 @@ dialog p {
   line-height: 1.6;
 }
 
+/* ==================================
+   Responsive layout
+   ================================== */
+
 @media (min-width: 700px) {
+
   .room {
     max-width: 460px;
     padding-top: 35px;
     padding-bottom: 25px;
   }
+
+}
+
+@media (max-width: 375px) {
+
+  .room {
+    padding-left: 21px;
+    padding-right: 21px;
+  }
+
+  .welcome {
+    padding: 20px 17px 24px;
+  }
+
+  .brand-title {
+    aspect-ratio: 4.1 / 1;
+  }
+
+  .menu span {
+    font-size: 11px;
+  }
+
+  .menu img {
+    width: 68px;
+    height: 54px;
+  }
+
 }
 
 @media (max-height: 720px) {
+
   .room {
-    padding-top: 18px;
-    padding-bottom: 12px;
+    padding-top: 22px;
+    padding-bottom: 14px;
   }
+
   .welcome {
-    padding: 20px 18px 15px;
+    padding-top: 18px;
+    padding-bottom: 22px;
   }
+
   .bear-area {
-    height: 175px;
+    height: 190px;
   }
+
   .bear-button {
-    width: min(72%, 225px);
+    width: min(76%, 230px);
   }
+
   .menu button {
-    min-height: 75px;
+    min-height: 88px;
   }
+
   .menu img {
-    height: 36px;
+    width: 68px;
+    height: 49px;
   }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *, *::before, *::after {
     animation: none !important;
     transition: none !important;
   }
+
 }
+
 </style>
 </head>
 
@@ -504,22 +648,38 @@ dialog p {
 
 <main class="room">
 
+  <!-- Welcome to LoLN -->
+
   <section class="welcome">
 
     <div class="topline">
-      <div class="eyebrow">Law of Large Numbers</div>
+
+      <div class="eyebrow">
+        Law of Large Numbers
+      </div>
+
       <div class="languages" aria-label="Language">
-        <button id="btn-en" class="active"
+
+        <button id="btn-en"
+          class="active"
           aria-pressed="true"
-          onclick="setLanguage('en')">EN</button>
+          onclick="setLanguage('en')">
+          EN
+        </button>
+
         <button id="btn-ko"
           aria-pressed="false"
-          onclick="setLanguage('ko')">한국어</button>
+          onclick="setLanguage('ko')">
+          한국어
+        </button>
+
       </div>
+
     </div>
 
     <h1 class="brand-title">
-      <img src="hey-loln.png" alt="Hey, LoLN!">
+      <img src="hey-loln.png"
+           alt="Hey, LoLN!">
     </h1>
 
     <p class="tagline">
@@ -527,37 +687,53 @@ dialog p {
     </p>
 
     <div id="intro-en" lang="en">
+
       <p class="intro">
-        LoLN is an independent design brand exploring everyday life through original illustrations, objects, and small creative experiments.
+        LoLN is an independent design brand exploring
+        everyday life through original illustrations,
+        objects, and small creative experiments.
       </p>
+
       <p class="belief">
         We believe little things add up.
       </p>
+
     </div>
 
     <div id="intro-ko" lang="ko" hidden>
+
       <p class="intro">
         LoLN은 일상의 작은 순간들을 관찰하고,
         오리지널 일러스트레이션과 다양한 생활 소품으로
         표현하는 독립 디자인 브랜드입니다.
       </p>
+
       <p class="belief">
         작은 것들이 모여 일상을 만들어 갑니다.
       </p>
+
     </div>
 
-    <p class="slogan">Patterns accumulate.</p>
+    <p class="slogan">
+      Patterns accumulate.
+    </p>
 
   </section>
 
+  <!-- The little bear -->
+
   <div class="bear-area">
 
-    <div id="speech" class="speech"
-         aria-live="polite" hidden></div>
+    <div id="speech"
+         class="speech"
+         aria-live="polite"
+         hidden>
+    </div>
 
-    <button class="bear-button" id="bear"
-      onclick="talkToBear()"
-      aria-label="Say hello to the little bear">
+    <button class="bear-button"
+            id="bear"
+            onclick="talkToBear()"
+            aria-label="Say hello to the little bear">
 
       <img src="bear.png"
            alt="LoLN's little bear">
@@ -566,120 +742,190 @@ dialog p {
 
   </div>
 
+  <!-- Navigation -->
+
   <nav class="menu" aria-label="Explore LoLN">
 
     <button onclick="openRoom('goods')">
+
       <img src="icon-bag.png" alt="">
+
       <span>Everyday Goods</span>
+
     </button>
 
     <button onclick="openRoom('archive')">
+
       <img src="icon-book.png" alt="">
+
       <span>Illustration Archive</span>
+
     </button>
 
     <button onclick="openRoom('letters')">
+
       <img src="icon-letter.png" alt="">
+
       <span>Little Letters</span>
+
     </button>
 
     <button onclick="openRoom('connect')">
+
       <img src="icon-coffee.png" alt="">
+
       <span>Let's Connect</span>
+
     </button>
 
   </nav>
 
   <footer>
     © 2026 LoLN. All rights reserved.<br>
-    The Little Room of LoLN · V.002
+    The Little Room of LoLN · V.003
   </footer>
 
 </main>
 
-<!-- 01 / Everyday Goods -->
+<!-- ==================================
+     01 / Everyday Goods
+     ================================== -->
 
 <dialog id="goods" aria-labelledby="goods-title">
 
-  <button class="close" aria-label="Close"
-    onclick="this.closest('dialog').close()">×</button>
+  <button class="close"
+          aria-label="Close"
+          onclick="this.closest('dialog').close()">
+    ×
+  </button>
 
-  <img class="dialog-icon" src="icon-bag.png" alt="">
+  <img class="dialog-icon"
+       src="icon-bag.png"
+       alt="">
 
-  <div class="eyebrow">01 / Collection</div>
+  <div class="eyebrow">
+    01 / Collection
+  </div>
 
-  <h2 id="goods-title">Everyday Goods</h2>
+  <h2 id="goods-title">
+    Everyday Goods
+  </h2>
 
   <p>Little objects for everyday awareness.</p>
 
   <div class="goods">
 
     <div class="product">
+
       <img src="bear-room.png"
-           alt="Original bear postcard artwork">
+           alt="Original bear postcard artwork"
+           loading="lazy">
+
       <strong>Postcards</strong>
+
       <small>Original illustration designs</small>
+
     </div>
 
     <div class="product">
+
       <img src="monkey-sticker.jpg"
-           alt="Original monkey sticker artwork">
+           alt="Original monkey sticker artwork"
+           loading="lazy">
+
       <strong>Stickers</strong>
+
       <small>Original illustration designs</small>
+
     </div>
 
     <div class="product concept">
+
       <strong>Apparel</strong>
-      <small>Product concept · In development</small>
+
+      <small>
+        Product concept · In development
+      </small>
+
     </div>
 
     <div class="product concept">
+
       <strong>Tote Bags</strong>
-      <small>Product concept · In development</small>
+
+      <small>
+        Product concept · In development
+      </small>
+
     </div>
 
     <div class="product concept">
+
       <strong>Planner Kits</strong>
-      <small>Product concept · In development</small>
+
+      <small>
+        Product concept · In development
+      </small>
+
     </div>
 
   </div>
 
-  <p><em>More little things are growing...</em></p>
+  <p>
+    <em>More little things are growing...</em>
+  </p>
 
-  <a class="link" href="mailto:heyloln@hotmail.com">
+  <a class="link"
+     href="mailto:heyloln@hotmail.com?subject=LoLN%20Partnership%20Inquiry">
+
     Product &amp; Partnership Inquiries ↗
+
   </a>
 
 </dialog>
 
-<!-- 02 / Illustration Archive -->
+<!-- ==================================
+     02 / Illustration Archive
+     ================================== -->
 
-<dialog id="archive" aria-labelledby="archive-title">
+<dialog id="archive"
+        aria-labelledby="archive-title">
 
-  <button class="close" aria-label="Close"
-    onclick="this.closest('dialog').close()">×</button>
+  <button class="close"
+          aria-label="Close"
+          onclick="this.closest('dialog').close()">
+    ×
+  </button>
 
-  <img class="dialog-icon" src="icon-book.png" alt="">
+  <img class="dialog-icon"
+       src="icon-book.png"
+       alt="">
 
-  <div class="eyebrow">02 / Original Works</div>
+  <div class="eyebrow">
+    02 / Original Works
+  </div>
 
-  <h2 id="archive-title">Illustration Archive</h2>
+  <h2 id="archive-title">
+    Illustration Archive
+  </h2>
 
   <h3>001 / The Reading Room</h3>
 
-  <img class="artwork" src="bear-room.png"
+  <img class="artwork"
+       src="bear-room.png"
        alt="The Reading Room illustration"
        loading="lazy">
 
   <h3>002 / Read More Books</h3>
 
-  <img class="artwork" src="monkey.png"
+  <img class="artwork"
+       src="monkey.png"
        alt="Read More Books illustration"
        loading="lazy"
        onerror="this.onerror=null;this.src='monkey.jpg'">
 
-  <img class="artwork" src="monkey-sticker.jpg"
+  <img class="artwork"
+       src="monkey-sticker.jpg"
        alt="Monkey illustration and sticker designs"
        loading="lazy">
 
@@ -687,57 +933,96 @@ dialog p {
 
 </dialog>
 
-<!-- 03 / Newsletter -->
+<!-- ==================================
+     03 / Little Letters
+     ================================== -->
 
-<dialog id="letters" aria-labelledby="letters-title">
+<dialog id="letters"
+        aria-labelledby="letters-title">
 
-  <button class="close" aria-label="Close"
-    onclick="this.closest('dialog').close()">×</button>
+  <button class="close"
+          aria-label="Close"
+          onclick="this.closest('dialog').close()">
+    ×
+  </button>
 
-  <img class="dialog-icon" src="icon-letter.png" alt="">
+  <img class="dialog-icon"
+       src="icon-letter.png"
+       alt="">
 
-  <div class="eyebrow">03 / Newsletter</div>
+  <div class="eyebrow">
+    03 / Newsletter
+  </div>
 
-  <h2 id="letters-title">Little Letters from LoLN.</h2>
-
-  <p>New illustrations, little thoughts, and things in progress.</p>
+  <h2 id="letters-title">
+    Little Letters from LoLN.
+  </h2>
 
   <p>
-    Occasional letters about new goods, exhibitions,
-    and the little things that accumulate.
+    New illustrations, little thoughts,
+    and things in progress.
+  </p>
+
+  <p>
+    Occasional letters about new goods,
+    exhibitions, and the little things
+    that accumulate.
   </p>
 
   <div class="note">
+
     Our little mailbox is coming soon.
+
     <br><br>
+
     In the meantime, follow us on Instagram!
+
   </div>
 
   <a class="link"
      href="https://www.instagram.com/heyyyloln/">
+
     Instagram · @heyyyloln ↗
+
   </a>
 
 </dialog>
 
-<!-- 04 / Contact -->
+<!-- ==================================
+     04 / Let's Connect
+     ================================== -->
 
-<dialog id="connect" aria-labelledby="connect-title">
+<dialog id="connect"
+        aria-labelledby="connect-title">
 
-  <button class="close" aria-label="Close"
-    onclick="this.closest('dialog').close()">×</button>
+  <button class="close"
+          aria-label="Close"
+          onclick="this.closest('dialog').close()">
+    ×
+  </button>
 
-  <img class="dialog-icon" src="icon-coffee.png" alt="">
+  <img class="dialog-icon"
+       src="icon-coffee.png"
+       alt="">
 
-  <div class="eyebrow">04 / Contact</div>
+  <div class="eyebrow">
+    04 / Contact
+  </div>
 
-  <h2 id="connect-title">Let's Connect</h2>
-
-  <p><strong>Let's make little things together.</strong></p>
+  <h2 id="connect-title">
+    Let's Connect
+  </h2>
 
   <p>
-    Open to retail partnerships, stockist inquiries,
-    creative collaborations and exhibitions.
+    <strong>
+      Let's make little things together.
+    </strong>
+  </p>
+
+  <p>
+    Open to retail partnerships, stockist
+    inquiries, creative collaborations
+    and exhibitions.
   </p>
 
   <p lang="ko">
@@ -746,66 +1031,106 @@ dialog p {
 
   <a class="link"
      href="mailto:heyloln@hotmail.com?subject=Hello%20LoLN">
+
     Email ↗<br>
     heyloln@hotmail.com
+
   </a>
 
   <a class="link"
      href="https://www.instagram.com/heyyyloln/">
+
     Instagram ↗<br>
     @heyyyloln
+
   </a>
 
-  <button class="link" id="rednote-copy"
+  <button class="link"
           onclick="copyRednote()">
+
     Rednote / 小红书<br>
     cheshwagandha · Copy ID
+
   </button>
 
-  <p id="copy-status" aria-live="polite"></p>
+  <p id="copy-status"
+     aria-live="polite">
+  </p>
 
-  <p><em>We'd love to hear from you!</em></p>
+  <p>
+    <em>We'd love to hear from you!</em>
+  </p>
 
 </dialog>
 
 <script>
 
-/* Language switch */
+/* ==================================
+   Language switch
+   ================================== */
 
 let currentLanguage = 'en';
 
 function setLanguage(lang) {
+
   currentLanguage = lang;
 
-  document.getElementById('intro-en').hidden = lang !== 'en';
-  document.getElementById('intro-ko').hidden = lang !== 'ko';
+  document.getElementById('intro-en').hidden =
+    lang !== 'en';
+
+  document.getElementById('intro-ko').hidden =
+    lang !== 'ko';
 
   ['en', 'ko'].forEach(code => {
-    const button = document.getElementById('btn-' + code);
-    button.classList.toggle('active', lang === code);
-    button.setAttribute('aria-pressed', String(lang === code));
+
+    const button =
+      document.getElementById('btn-' + code);
+
+    button.classList.toggle(
+      'active',
+      lang === code
+    );
+
+    button.setAttribute(
+      'aria-pressed',
+      String(lang === code)
+    );
+
   });
 
-  document.getElementById('speech').hidden = true;
+  document.getElementById('speech').hidden =
+    true;
+
 }
 
-/* Popup windows */
+/* ==================================
+   Popup windows
+   ================================== */
 
 function openRoom(id) {
+
   document.getElementById(id).showModal();
+
   document.body.classList.add('modal-open');
+
 }
 
 document.querySelectorAll('dialog').forEach(dialog => {
 
   dialog.addEventListener('close', () => {
-    document.body.classList.remove('modal-open');
+
+    document.body.classList.remove(
+      'modal-open'
+    );
+
   });
 
   dialog.addEventListener('click', event => {
+
     if (event.target === dialog) {
 
-      const rect = dialog.getBoundingClientRect();
+      const rect =
+        dialog.getBoundingClientRect();
 
       if (
         event.clientX < rect.left ||
@@ -813,18 +1138,25 @@ document.querySelectorAll('dialog').forEach(dialog => {
         event.clientY < rect.top ||
         event.clientY > rect.bottom
       ) {
+
         dialog.close();
+
       }
 
     }
+
   });
 
 });
 
-/* Talk to the little bear */
+/* ==================================
+   Talk to the little bear
+   ================================== */
 
 const bearQuotes = {
+
   en: [
+
     'Have you read anything today?',
     'Little things add up.',
     'Stay curious!',
@@ -833,14 +1165,19 @@ const bearQuotes = {
     'Patterns accumulate.',
     'A little progress is still progress.',
     'Less scrolling, more reading!'
+
   ],
+
   ko: [
+
     '오늘 책 읽었어요?',
     '작은 것들이 모여요.',
     '호기심을 잃지 마세요!',
     '한 페이지씩 천천히.',
     '잠깐 쉬어 가세요.'
+
   ]
+
 };
 
 let previousQuote = '';
@@ -848,10 +1185,14 @@ let speechTimer;
 
 function talkToBear() {
 
-  const bear = document.getElementById('bear');
-  const speech = document.getElementById('speech');
+  const bear =
+    document.getElementById('bear');
 
-  const quotes = bearQuotes[currentLanguage]
+  const speech =
+    document.getElementById('speech');
+
+  const quotes =
+    bearQuotes[currentLanguage]
     .filter(quote => quote !== previousQuote);
 
   const quote = quotes[
@@ -864,29 +1205,48 @@ function talkToBear() {
   speech.hidden = false;
 
   bear.classList.remove('bounce');
+
   void bear.offsetWidth;
+
   bear.classList.add('bounce');
 
   clearTimeout(speechTimer);
 
   speechTimer = setTimeout(() => {
+
     speech.hidden = true;
+
     bear.classList.remove('bounce');
+
   }, 4200);
 
 }
 
-/* Copy Rednote account ID */
+/* ==================================
+   Copy Rednote ID
+   ================================== */
 
 async function copyRednote() {
-  const status = document.getElementById('copy-status');
+
+  const status =
+    document.getElementById('copy-status');
 
   try {
-    await navigator.clipboard.writeText('cheshwagandha');
-    status.textContent = 'ID copied! See you on Rednote.';
+
+    await navigator.clipboard.writeText(
+      'cheshwagandha'
+    );
+
+    status.textContent =
+      'ID copied! See you on Rednote.';
+
   } catch {
-    status.textContent = 'Search for cheshwagandha on Rednote.';
+
+    status.textContent =
+      'Search for cheshwagandha on Rednote.';
+
   }
+
 }
 
 </script>
