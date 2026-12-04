@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#40271c">
+<title>hey, LoLN!</title>
+<meta name="description" content="LoLN — Independent design brand. Goods for everyday awareness.">
+<style>
+:root {
+  --paper: #fff9e8;
+  --ink: #40271c;
+  --yellow: #ffe34f;
+  --pink: #f5bfcf;
+  --blue: #a8cddc;
+  --green: #c6cf8e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  background: #40271c url('room.png') center / cover fixed;
+}
+button, input, a { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+.room {
+  min-height: 100svh;
+  max-width: 480px;
+  margin: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.welcome {
+  background: var(--paper);
+  padding: 24px;
+  box-shadow: 5px 6px 0 #0003;
+}
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+h1 {
+  font-size: clamp(38px, 11vw, 58px);
+  letter-spacing: -3px;
+  margin: 12px 0;
+  line-height: 1;
+}
+h2 { font-size: 22px; }
+p {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.slogan {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-style: italic;
+}
+.korean {
+  font-size: 12px;
+  opacity: .8;
+}
+.bear {
+  display: block;
+  width: 72%;
+  max-height: 220px;
+  object-fit: contain;
+  margin: -10px auto;
+  animation: breathe 5s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg) translateY(-5px); }
+}
+.menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+.menu button {
+  min-height: 75px;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  text-align: left;
+  padding: 14px;
+  box-shadow: 3px 3px 0 #0004;
+  transition: transform .2s;
+}
+.menu button:hover {
+  transform: translateY(-3px);
+}
+.menu button:active {
+  transform: translateY(2px);
+}
+.menu strong {
+  display: block;
+  font-size: 14px;
+}
+.menu small {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+}
+footer {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 10px;
+  color: white;
+  text-shadow: 0 1px 4px #000;
+}
+dialog {
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  width: min(90vw, 560px);
+  max-height: 85svh;
+  padding: 26px;
+  box-shadow: 7px 7px 0 #0004;
+  overflow-y: auto;
+}
+dialog::backdrop {
+  background: #251710bb;
+  backdrop-filter: blur(4px);
+}
+.close {
+  float: right;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  width: 40px;
+  height: 40px;
+  font-size: 23px;
+}
+.artwork {
+  display: block;
+  width: 100%;
+  margin: 15px 0;
+}
+.goods {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.goods div {
+  background: #efe6d2;
+  padding: 18px 12px;
+  font-size: 14px;
+}
+.goods small {
+  display: block;
+  margin-top: 7px;
+  font-size: 10px;
+}
+.link {
+  display: block;
+  text-decoration: none;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 14px;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.link:hover { background: var(--yellow); }
+@media (prefers-reduced-motion: reduce) {
+  .bear { animation: none; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="room">
+
+  <section class="welcome">
+    <div class="eyebrow">Law of Large Numbers</div>
+    <h1>hey, LoLN!</h1>
+    <p><strong>Goods for everyday awareness.</strong></p>
+
+    <p>LoLN is an independent design brand exploring everyday life through original illustrations, objects, and small creative experiments.</p>
+
+    <p class="korean" lang="ko">
+      LoLN은 일상의 작은 순간들을 오리지널 일러스트레이션과 다양한 생활 소품으로 표현하는 독립 디자인 브랜드입니다.
+    </p>
+
+    <p>We believe little things add up.</p>
+    <div class="slogan">Patterns accumulate.</div>
+  </section>
+
+  <img class="bear" src="bear.png"
+       alt="LoLN's little bear"
+       onerror="this.hidden=true;this.style.display='none'">
+
+  <nav class="menu" aria-label="Explore LoLN">
+
+    <button style="background:var(--yellow)"
+      onclick="openRoom('goods')">
+      <strong>Everyday Goods ↗</strong>
+      <small>Little things for life.</small>
+    </button>
+
+    <button style="background:var(--blue)"
+      onclick="openRoom('archive')">
+      <strong>Illustration Archive ↗</strong>
+      <small>Our little world.</small>
+    </button>
+
+    <button style="background:var(--pink)"
+      onclick="openRoom('letters')">
+      <strong>Little Letters ↗</strong>
+      <small>Little things worth sharing.</small>
+    </button>
+
+    <button style="background:var(--green)"
+      onclick="openRoom('connect')">
+      <strong>Let's Connect ↗</strong>
+      <small>Say a little hello!</small>
+    </button>
+
+  </nav>
+
+  <footer>
+    © 2026 LoLN. All rights reserved.<br>
+    The Little Room of LoLN · V.001
+  </footer>
+
+</main>
+
+<dialog id="goods" aria-labelledby="goods-title">
+  <button class="close" aria-label="Close" onclick="this.closest('dialog').close()">×</button>
+  <div class="eyebrow">01 / Collection</div>
+  <h2 id="goods-title">Everyday Goods</h2>
+  <p>Little objects for everyday awareness.</p>
+
+  <div class="goods">
+    <div>Postcards<small>Original designs</small></div>
+    <div>Stickers<small>Original designs</small></div>
+    <div>Apparel<small>Product concept</small></div>
+    <div>Tote Bags<small>Product concept</small></div>
+    <div>Planner Kits<small>Product concept</small></div>
+  </div>
+
+  <p>More little things are growing...</p>
+
+  <a class="link" href="mailto:heyloln@hotmail.com">
+    Product & Partnership Inquiries ↗
+  </a>
+</dialog>
+
+<dialog id="archive" aria-labelledby="archive-title">
+  <button class="close" aria-label="Close" onclick="this.closest('dialog').close()">×</button>
+  <div class="eyebrow">02 / Original Works</div>
+  <h2 id="archive-title">Illustration Archive</h2>
+
+  <h3>001 / The Reading Room</h3>
+  <img class="artwork" src="bear-room.png"
+       alt="The Reading Room illustration">
+
+  <h3>002 / Read More Books</h3>
+  <img class="artwork" src="monkey.jpg"
+       alt="Read More Books illustration">
+  <img class="artwork" src="monkey-sticker.jpg"
+       alt="Monkey illustration and sticker designs">
+
+  <p>To be continued...</p>
+</dialog>
+
+<dialog id="letters" aria-labelledby="letters-title">
+  <button class="close" aria-label="Close" onclick="this.closest('dialog').close()">×</button>
+  <div class="eyebrow">03 / Newsletter</div>
+  <h2 id="letters-title">Little Letters from LoLN.</h2>
+
+  <p>New illustrations, little thoughts, and things in progress.</p>
+
+  <p>Occasional letters about new goods, exhibitions, and the little things that accumulate.</p>
+
+  <p><em>Our little mailbox is coming soon.</em></p>
+
+  <a class="link" href="https://www.instagram.com/heyyyloln/">
+    Follow our journey on Instagram ↗
+  </a>
+</dialog>
+
+<dialog id="connect" aria-labelledby="connect-title">
+  <button class="close" aria-label="Close" onclick="this.closest('dialog').close()">×</button>
+  <div class="eyebrow">04 / Contact</div>
+  <h2 id="connect-title">Let's Connect</h2>
+
+  <p><strong>Let's make little things together.</strong></p>
+
+  <p>Open to retail partnerships, stockist inquiries, creative collaborations and exhibitions.</p>
+
+  <p lang="ko">입점, 유통, 디자인 협업 및 전시 관련 문의를 환영합니다.</p>
+
+  <a class="link" href="mailto:heyloln@hotmail.com">
+    Email ↗<br>heyloln@hotmail.com
+  </a>
+
+  <a class="link" href="https://www.instagram.com/heyyyloln/">
+    Instagram ↗<br>@heyyyloln
+  </a>
+
+  <div class="link">
+    Rednote / 小红书<br>
+    cheshwagandha
+  </div>
+
+  <p>We'd love to hear from you!</p>
+</dialog>
+
+<script>
+function openRoom(id) {
+  document.getElementById(id).showModal();
+}
+
+document.querySelectorAll('dialog').forEach(dialog => {
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) {
+      const rect = dialog.getBoundingClientRect();
+      if (
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom
+      ) {
+        dialog.close();
+      }
+    }
+  });
+});
+</script>
+
+</body>
+</html>
