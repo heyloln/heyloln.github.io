@@ -3,19 +3,19 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#40271c">
-<meta name="description"
-      content="LoLN — Independent design brand. Goods for everyday awareness.">
+<meta name="description" content="LoLN — Independent design brand. Goods for everyday awareness.">
+
 <title>Hey, LoLN!</title>
 
 <style>
 
-/* ==================================
-   LoLN V.007
-   Adaptive Canvas
-   ================================== */
+/* =====================================
+   LoLN V.009
+   The Master Layout
+   Design canvas: 340 × 495
+   ===================================== */
 
 :root {
   --ink: #40271c;
@@ -24,6 +24,10 @@
   --blue: #a8cddc;
   --pink: #f5bfcf;
   --green: #c6cf8e;
+
+  --scale: 1;
+  --canvas-width: 340px;
+  --canvas-height: 495px;
 }
 
 * {
@@ -55,269 +59,332 @@ button {
 button:focus-visible,
 a:focus-visible {
   outline: 2px solid #ad2448;
-  outline-offset: 4px;
+  outline-offset: 3px;
 }
 
 [hidden] {
   display: none !important;
 }
 
-/* ==================================
-   Full screen reading room
-   ================================== */
+/* =====================================
+   Continuous illustrated background
+   ===================================== */
 
 .scene {
   position: relative;
-  isolation: isolate;
+
   width: 100%;
   min-height: 100vh;
   min-height: 100svh;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-}
 
-/* Mirrored background tiles */
-
-.background {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
   display: flex;
   justify-content: center;
+  align-items: center;
+
   overflow: hidden;
-  pointer-events: none;
+
+  background-color: var(--ink);
+  background-image: url('room.png');
+  background-repeat: repeat-x;
+  background-position: center center;
+  background-size:
+    var(--canvas-width)
+    var(--canvas-height);
 }
 
-.background .tile {
-  flex: 0 0 auto;
-  height: 100%;
-  aspect-ratio: 1023 / 1486;
-  background: url('room.png') center / 100% 100% no-repeat;
-}
+/* =====================================
+   Scaled canvas holder
 
-.background .tile.mirror {
-  transform: scaleX(-1);
-}
+   All elements use the original
+   340 × 495 coordinate system.
+   ===================================== */
 
-/* ==================================
-   Fixed proportional canvas
-   ================================== */
-
-.room {
+.canvas-holder {
   position: relative;
 
-  width: min(100%, max(340px, 68.84vh));
-  width: min(100%, max(340px, 68.84svh));
+  flex: 0 0 auto;
 
-  aspect-ratio: 1023 / 1486;
-
-  container-type: inline-size;
-  isolation: isolate;
-
-  margin: 0 auto;
+  width: var(--canvas-width);
+  height: var(--canvas-height);
 }
 
-/* All home screen measurements
-   follow the canvas width.
-   1cqw = 1% of the canvas width. */
+.room {
+  position: absolute;
 
-/* ==================================
+  top: 0;
+  left: 0;
+
+  width: 340px;
+  height: 495px;
+
+  transform: scale(var(--scale));
+  transform-origin: top left;
+
+  isolation: isolate;
+}
+
+/* =====================================
    Welcome note
-   ================================== */
+   ===================================== */
 
 .welcome {
   position: absolute;
   z-index: 1;
 
-  top: 5%;
-  left: 10%;
-  width: 80%;
+  left: 59px;
+  top: 27px;
 
-  padding: 3.5cqw;
+  width: 220px;
+  height: 182px;
+
+  padding: 0;
 
   background: var(--paper);
-  border-radius: .4cqw .7cqw .5cqw .4cqw;
+
+  border-radius: 1px 2px 1px 1px;
 
   transform: rotate(-1.8deg);
 
-  box-shadow:
-    .6cqw .8cqw 0 #24130922;
+  box-shadow: 2px 3px 0 #24130920;
 }
+
+/* Pink tape */
 
 .welcome::before {
   content: "";
+
   position: absolute;
 
-  width: 15cqw;
-  height: 4cqw;
+  top: -6px;
+  left: 90px;
 
-  top: -2cqw;
-  left: 50%;
+  width: 40px;
+  height: 11px;
 
-  background: #efb2c6d9;
+  background: #efb2c6;
 
-  transform:
-    translateX(-50%)
-    rotate(4deg);
-
-  clip-path: polygon(
-    2% 0,
-    100% 4%,
-    97% 100%,
-    0 95%
-  );
+  transform: rotate(4deg);
 }
 
-.topline {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1cqw;
-}
+/* Small editorial heading */
 
-.eyebrow {
-  font-size: 10px;
-  letter-spacing: 1.5px;
+.welcome .eyebrow {
+  position: absolute;
+
+  top: 15px;
+  left: 13px;
+
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 6px;
   font-weight: 400;
+
+  letter-spacing: 1px;
+  line-height: 1.3;
+
   text-transform: uppercase;
 }
 
-.welcome .eyebrow {
-  font-size: 1.85cqw;
-  letter-spacing: .3cqw;
-}
+/* Language switch */
 
 .languages {
+  position: absolute;
+
+  top: 9px;
+  right: 9px;
+
   display: flex;
-  gap: 1cqw;
-  flex-shrink: 0;
+  align-items: center;
+
+  gap: 3px;
 }
 
 .languages button {
-  padding: 1cqw .6cqw;
+  background: transparent;
+
   border: 0;
-  background: none;
+  padding: 5px 2px;
+
   color: var(--ink);
-  font-size: 2.1cqw;
+
+  font-size: 6px;
+  line-height: 1.3;
+
   opacity: .65;
 }
 
 .languages button.active {
   opacity: 1;
+
   text-decoration: underline;
-  text-underline-offset: .7cqw;
+  text-underline-offset: 2px;
 }
 
-/* Original handwritten title */
+/* =====================================
+   Classical script title
+   Based on the approved draft
+   ===================================== */
 
 .brand-title {
-  position: relative;
-
-  width: 100%;
-  aspect-ratio: 4.3 / 1;
-
-  overflow: hidden;
-  margin: 1cqw 0 1.6cqw;
-}
-
-.brand-title img {
   position: absolute;
 
-  width: 109%;
-  height: auto;
-
-  top: 50%;
-  left: 50%;
-
-  transform: translate(-50%, -50%);
-
-  filter:
-    drop-shadow(.08cqw 0 #40271c)
-    drop-shadow(-.08cqw 0 #40271c)
-    drop-shadow(0 .08cqw #40271c)
-    drop-shadow(0 -.08cqw #40271c);
-}
-
-.tagline {
-  font-size: 3cqw;
-  font-weight: 700;
-  line-height: 1.4;
-
-  margin: 1cqw 0 1.8cqw;
-}
-
-.intro {
-  font-size: 2.95cqw;
-  line-height: 1.55;
-  font-weight: 400;
-
-  margin: 0 0 1.6cqw;
-}
-
-.belief {
-  font-size: 2.75cqw;
-  line-height: 1.5;
-
-  margin: 1.4cqw 0 .7cqw;
-}
-
-.slogan {
-  font-family: Georgia, serif;
-  font-size: 4.4cqw;
-  font-style: italic;
-  font-weight: 400;
-  line-height: 1.3;
+  top: 29px;
+  left: 13px;
+  right: 10px;
 
   margin: 0;
+
+  font-family:
+    "Apple Chancery",
+    "URW Chancery L",
+    "Palatino Linotype",
+    "Book Antiqua",
+    Palatino,
+    Georgia,
+    serif;
+
+  font-size: 30px;
+  font-style: italic;
+  font-weight: 400;
+
+  letter-spacing: -.7px;
+  line-height: 1.25;
+
+  white-space: nowrap;
 }
 
-/* ==================================
+/* Brand tagline */
+
+.tagline {
+  position: absolute;
+
+  top: 76px;
+  left: 13px;
+  right: 10px;
+
+  margin: 0;
+
+  font-size: 8.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Brand introduction */
+
+.intro {
+  position: absolute;
+
+  top: 94px;
+  left: 13px;
+  right: 12px;
+
+  margin: 0;
+
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 8px;
+  font-weight: 400;
+
+  line-height: 13px;
+}
+
+/* Brand belief */
+
+.belief {
+  position: absolute;
+
+  top: 139px;
+  left: 13px;
+  right: 10px;
+
+  margin: 0;
+
+  font-size: 8px;
+  line-height: 1.4;
+}
+
+/* Brand philosophy */
+
+.slogan {
+  position: absolute;
+
+  top: 153px;
+  left: 13px;
+  right: 10px;
+
+  margin: 0;
+
+  font-family: Georgia, serif;
+  font-size: 13.5px;
+  font-weight: 400;
+  font-style: italic;
+
+  line-height: 1.4;
+}
+
+/* Korean text stays inside same space */
+
+#intro-ko .intro {
+  font-size: 7.7px;
+  line-height: 12px;
+}
+
+#intro-ko .belief {
+  font-size: 7.5px;
+}
+
+/* =====================================
    The little bear
-   Fixed relative position
-   ================================== */
+
+   Dedicated bounded area.
+   Does not enter navigation space.
+   ===================================== */
 
 .bear-area {
   position: absolute;
   z-index: 10;
 
-  top: 43%;
+  top: 201px;
   left: 0;
 
-  width: 100%;
-  height: 27%;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 340px;
+  height: 130px;
 
   pointer-events: none;
 }
 
 .bear-button {
-  position: relative;
+  position: absolute;
 
-  display: block;
-  flex: 0 0 auto;
+  top: 0;
+  left: 91px;
 
-  width: 48%;
-  height: 100%;
+  width: 158px;
+  height: 130px;
+
+  margin: 0;
+  padding: 0;
 
   border: 0;
-  padding: 0;
   background: transparent;
 
-  overflow: visible;
+  overflow: hidden;
+
   pointer-events: auto;
 }
 
+/*
+   The original bear PNG includes
+   transparent space above and below.
+   The image is centered inside a
+   fixed, bounded artwork area.
+*/
+
 .bear-button img {
   position: absolute;
+
   display: block;
 
-  width: 100%;
+  width: 158px;
   height: auto;
-  max-width: none;
 
   top: 50%;
   left: 50%;
@@ -335,19 +402,19 @@ a:focus-visible {
   0%, 100% {
     transform:
       translate(-50%, -50%)
-      rotate(-1.5deg);
+      rotate(-.8deg);
   }
 
   50% {
     transform:
-      translate(-50%, -51%)
-      rotate(1.5deg);
+      translate(-50%, -50.5%)
+      rotate(.8deg);
   }
 
 }
 
 .bear-button.bounce img {
-  animation: bounce .55s ease;
+  animation: bounce .5s ease;
 }
 
 @keyframes bounce {
@@ -358,98 +425,90 @@ a:focus-visible {
 
   40% {
     transform:
-      translate(-50%, -54%)
-      rotate(-4deg)
-      scale(1.025);
+      translate(-50%, -51%)
+      rotate(-2deg)
+      scale(1.015);
   }
 
   70% {
     transform:
       translate(-50%, -50%)
-      rotate(3deg);
+      rotate(2deg);
   }
 
 }
 
-/* The little bear's thoughts */
+/* Little bear's thoughts */
 
 .speech {
   position: absolute;
   z-index: 12;
 
-  top: 2%;
-  right: 9%;
+  top: 10px;
+  right: 23px;
 
-  max-width: 36%;
+  max-width: 92px;
 
-  padding: 2cqw 2.5cqw;
+  padding: 6px 8px;
 
-  background: var(--paper);
   color: var(--ink);
+  background: var(--paper);
 
   font-family: Georgia, serif;
+  font-size: 7px;
   font-style: italic;
-  font-size: 2.65cqw;
-  line-height: 1.4;
 
-  border-radius:
-    2.5cqw 3cqw 2.5cqw .7cqw;
+  line-height: 1.45;
 
-  box-shadow:
-    .4cqw .6cqw 0 #40271c25;
+  border-radius: 7px 8px 7px 2px;
+
+  box-shadow: 1px 2px 0 #40271c25;
 
   transform: rotate(3deg);
 
   pointer-events: none;
 }
 
-/* ==================================
-   Colorful navigation cards
-   ================================== */
+/* =====================================
+   Navigation cards
+
+   Exact aligned 2 × 2 layout
+   ===================================== */
 
 .menu {
   position: absolute;
   z-index: 2;
 
-  top: 72%;
-  left: 18%;
+  top: 338px;
+  left: 87px;
 
-  width: 64%;
-  height: 20.5%;
+  width: 167px;
+  height: 100px;
 
   display: grid;
 
-  grid-template-columns:
-    minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: 80px 80px;
+  grid-template-rows: 47px 47px;
 
-  grid-template-rows:
-    minmax(0, 1fr) minmax(0, 1fr);
-
-  gap: 2cqw 2.8cqw;
+  gap: 6px 7px;
 }
 
 .menu button {
-  min-width: 0;
-  min-height: 0;
+  position: relative;
 
-  padding: 1.3cqw 1cqw;
+  width: 80px;
+  height: 47px;
 
-  border: none;
+  padding: 0;
 
-  border-radius:
-    .4cqw .7cqw .4cqw .6cqw;
+  border: 0;
+  border-radius: 1.5px;
 
   color: var(--ink);
 
-  box-shadow:
-    .4cqw .6cqw 0 #40271c25;
+  box-shadow: 1.5px 2px 0 #40271c25;
 
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-
-  gap: 1.2cqw;
+  transform: none;
 
   transition:
     transform .2s,
@@ -458,106 +517,127 @@ a:focus-visible {
 
 .menu button:nth-child(1) {
   background: var(--yellow);
-  transform: rotate(-3deg);
 }
 
 .menu button:nth-child(2) {
   background: var(--blue);
-  transform: rotate(2deg);
 }
 
 .menu button:nth-child(3) {
   background: var(--pink);
-  transform: rotate(1.5deg);
 }
 
 .menu button:nth-child(4) {
   background: var(--green);
-  transform: rotate(-2deg);
-}
-
-@media (hover: hover) {
-
-  .menu button:hover {
-    transform:
-      translateY(-.7cqw)
-      rotate(0);
-
-    box-shadow:
-      .6cqw 1cqw 0 #40271c30;
-  }
-
-}
-
-.menu button:active {
-  transform: scale(.96);
 }
 
 /* Original hand-drawn icons */
 
 .menu img {
+  position: absolute;
+
   display: block;
 
-  width: 14cqw;
-  height: 9cqw;
+  width: 33px;
+  height: 27px;
+
+  top: 5px;
+  left: 23.5px;
 
   object-fit: contain;
 
   filter:
-    drop-shadow(.07cqw 0 #40271c)
-    drop-shadow(-.07cqw 0 #40271c)
-    drop-shadow(0 .05cqw #40271c)
-    drop-shadow(0 -.05cqw #40271c);
+    drop-shadow(.15px 0 #40271c)
+    drop-shadow(-.15px 0 #40271c)
+    drop-shadow(0 .12px #40271c)
+    drop-shadow(0 -.12px #40271c);
+
+  pointer-events: none;
 }
 
+/* Small uppercase labels */
+
 .menu span {
+  position: absolute;
+
+  bottom: 6px;
+  left: 0;
+
+  width: 100%;
+
+  font-family: Helvetica, Arial, sans-serif;
+
+  font-size: 5.5px;
   font-weight: 400;
   font-style: normal;
+
+  letter-spacing: .45px;
+  line-height: 1.3;
+
   text-transform: uppercase;
   text-align: center;
 
-  font-size: 2.05cqw;
-  letter-spacing: .19cqw;
-  line-height: 1.3;
+  white-space: nowrap;
+
+  pointer-events: none;
 }
 
 .menu button:nth-child(2) span {
-  font-size: 1.9cqw;
-  letter-spacing: .12cqw;
+  font-size: 4.7px;
+  letter-spacing: .3px;
 }
 
-/* ==================================
-   Footer
-   ================================== */
+@media (hover: hover) {
+
+  .menu button:hover {
+    transform: translateY(-2px);
+
+    box-shadow: 2px 4px 0 #40271c30;
+  }
+
+}
+
+.menu button:active {
+  transform: scale(.97);
+}
+
+/* =====================================
+   Little signature
+   ===================================== */
 
 footer {
   position: absolute;
   z-index: 2;
 
-  bottom: 2%;
-  left: 50%;
+  top: 452px;
+  left: 131px;
 
-  transform:
-    translateX(-50%)
-    rotate(-1deg);
+  width: 78px;
+  height: 18px;
 
-  background: #40271cdd;
+  padding: 3px 1px;
+
+  background: var(--ink);
   color: var(--paper);
 
-  padding: 1cqw 1.8cqw;
-
-  font-size: 1.75cqw;
-  letter-spacing: .04cqw;
-  line-height: 1.55;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 4.5px;
+  font-weight: 400;
 
   text-align: center;
+  line-height: 1.4;
+
   white-space: nowrap;
+
+  transform: rotate(-1deg);
 }
 
-/* ==================================
+/* =====================================
    Popup windows
-   Independent responsive layout
-   ================================== */
+
+   Independent readable layout.
+   Not affected by canvas scaling.
+   ===================================== */
 
 dialog {
   width: min(91vw, 550px);
@@ -566,17 +646,17 @@ dialog {
   max-height: 86dvh;
 
   padding: 25px;
-  overflow-y: auto;
 
-  border: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  border: 0;
   border-radius: 3px 7px 4px 5px;
 
   background: var(--paper);
   color: var(--ink);
 
   box-shadow: 6px 7px 0 #20120950;
-
-  overscroll-behavior: contain;
 }
 
 dialog[open] {
@@ -612,7 +692,7 @@ body.modal-open {
   width: 44px;
   height: 44px;
 
-  border: none;
+  border: 0;
 
   background: #40271c0d;
   color: var(--ink);
@@ -625,16 +705,27 @@ body.modal-open {
 
 .dialog-icon {
   display: block;
+
   width: 75px;
   height: 65px;
+
   object-fit: contain;
+
   margin-bottom: 12px;
+}
+
+dialog .eyebrow {
+  font-size: 10px;
+
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
 }
 
 dialog h2 {
   font-family: Georgia, serif;
   font-weight: normal;
   font-style: italic;
+
   font-size: 26px;
   margin: 8px 0 14px;
 }
@@ -642,6 +733,7 @@ dialog h2 {
 dialog h3 {
   font-family: Georgia, serif;
   font-weight: normal;
+
   font-size: 18px;
   margin: 24px 0 10px;
 }
@@ -653,19 +745,23 @@ dialog p {
 
 .artwork {
   display: block;
+
   width: 100%;
   height: auto;
+
   margin: 10px 0;
-  border-radius: 2px;
 }
 
-/* Everyday Goods */
+/* =====================================
+   Everyday Goods
+   ===================================== */
 
 .goods {
   display: grid;
 
   grid-template-columns:
-    minmax(0, 1fr) minmax(0, 1fr);
+    minmax(0, 1fr)
+    minmax(0, 1fr);
 
   gap: 12px;
   margin-top: 20px;
@@ -678,9 +774,12 @@ dialog p {
 
 .product img {
   display: block;
+
   width: 100%;
   height: 120px;
+
   object-fit: contain;
+
   margin-bottom: 10px;
 }
 
@@ -692,13 +791,16 @@ dialog p {
 
 .product small {
   display: block;
+
   font-size: 11px;
   margin-top: 6px;
+
   line-height: 1.5;
 }
 
 .product.concept {
   min-height: 95px;
+
   background: #f5e4bd;
 
   display: flex;
@@ -706,10 +808,13 @@ dialog p {
   justify-content: center;
 }
 
-/* Links and notes */
+/* =====================================
+   Links and notes
+   ===================================== */
 
 .link {
   display: block;
+
   width: 100%;
 
   padding: 12px 15px;
@@ -718,14 +823,15 @@ dialog p {
   border: 1px solid #40271c70;
   border-radius: 2px 4px 3px 2px;
 
-  text-decoration: none;
-  text-align: left;
-
   background: transparent;
   color: var(--ink);
 
+  text-decoration: none;
+  text-align: left;
+
   font-size: 13px;
   line-height: 1.6;
+
   overflow-wrap: anywhere;
 }
 
@@ -735,7 +841,9 @@ dialog p {
 
 .note {
   background: #f5e4bd;
+
   padding: 15px;
+
   font-family: Georgia, serif;
   font-style: italic;
   line-height: 1.6;
@@ -748,8 +856,6 @@ dialog p {
   }
 
 }
-
-/* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -767,22 +873,13 @@ dialog p {
 
 <div class="scene" id="scene">
 
-  <!-- Mirrored reading room background -->
+  <div class="canvas-holder">
 
-  <div class="background"
-       id="background"
-       aria-hidden="true">
-  </div>
+    <main class="room">
 
-  <!-- Fixed proportional canvas -->
+      <!-- Welcome note -->
 
-  <main class="room">
-
-    <!-- Welcome to LoLN -->
-
-    <section class="welcome">
-
-      <div class="topline">
+      <section class="welcome">
 
         <div class="eyebrow">
           Law of Large Numbers
@@ -806,127 +903,124 @@ dialog p {
 
         </div>
 
-      </div>
+        <h1 class="brand-title">
+          Hey, LoLN!
+        </h1>
 
-      <h1 class="brand-title">
-
-        <img src="hey-loln.png"
-             alt="Hey, LoLN!">
-
-      </h1>
-
-      <p class="tagline">
-        Goods for everyday awareness.
-      </p>
-
-      <div id="intro-en" lang="en">
-
-        <p class="intro">
-          LoLN is an independent design brand exploring
-          everyday life through original illustrations,
-          objects, and small creative experiments.
+        <p class="tagline">
+          Goods for everyday awareness.
         </p>
 
-        <p class="belief">
-          We believe little things add up.
+        <div id="intro-en" lang="en">
+
+          <p class="intro">
+            LoLN is an independent design brand exploring
+            everyday life through original illustrations,
+            objects, and small creative experiments.
+          </p>
+
+          <p class="belief">
+            We believe little things add up.
+          </p>
+
+        </div>
+
+        <div id="intro-ko" lang="ko" hidden>
+
+          <p class="intro">
+            LoLN은 일상의 작은 순간들을 관찰하고,
+            오리지널 일러스트레이션과 다양한 생활 소품으로
+            표현하는 독립 디자인 브랜드입니다.
+          </p>
+
+          <p class="belief">
+            작은 것들이 모여 일상을 만들어 갑니다.
+          </p>
+
+        </div>
+
+        <p class="slogan">
+          Patterns accumulate.
         </p>
+
+      </section>
+
+      <!-- The little bear -->
+
+      <div class="bear-area">
+
+        <button class="bear-button"
+                id="bear"
+                onclick="talkToBear()"
+                aria-label="Say hello to the little bear">
+
+          <img src="bear.png"
+               alt="LoLN's little bear">
+
+        </button>
+
+        <div id="speech"
+             class="speech"
+             aria-live="polite"
+             hidden>
+        </div>
 
       </div>
 
-      <div id="intro-ko" lang="ko" hidden>
+      <!-- Four little cards -->
 
-        <p class="intro">
-          LoLN은 일상의 작은 순간들을 관찰하고,
-          오리지널 일러스트레이션과 다양한 생활 소품으로
-          표현하는 독립 디자인 브랜드입니다.
-        </p>
+      <nav class="menu" aria-label="Explore LoLN">
 
-        <p class="belief">
-          작은 것들이 모여 일상을 만들어 갑니다.
-        </p>
+        <button onclick="openRoom('goods')">
 
-      </div>
+          <img src="icon-bag.png" alt="">
 
-      <p class="slogan">
-        Patterns accumulate.
-      </p>
+          <span>Everyday Goods</span>
 
-    </section>
+        </button>
 
-    <!-- The little bear -->
+        <button onclick="openRoom('archive')">
 
-    <div class="bear-area">
+          <img src="icon-book.png" alt="">
 
-      <button class="bear-button"
-              id="bear"
-              onclick="talkToBear()"
-              aria-label="Say hello to the little bear">
+          <span>Illustration Archive</span>
 
-        <img src="bear.png"
-             alt="LoLN's little bear">
+        </button>
 
-      </button>
+        <button onclick="openRoom('letters')">
 
-      <div id="speech"
-           class="speech"
-           aria-live="polite"
-           hidden>
-      </div>
+          <img src="icon-letter.png" alt="">
 
-    </div>
+          <span>Little Letters</span>
 
-    <!-- Navigation -->
+        </button>
 
-    <nav class="menu" aria-label="Explore LoLN">
+        <button onclick="openRoom('connect')">
 
-      <button onclick="openRoom('goods')">
+          <img src="icon-coffee.png" alt="">
 
-        <img src="icon-bag.png" alt="">
+          <span>Let's Connect</span>
 
-        <span>Everyday Goods</span>
+        </button>
 
-      </button>
+      </nav>
 
-      <button onclick="openRoom('archive')">
+      <footer>
 
-        <img src="icon-book.png" alt="">
+        © 2026 LoLN. All rights reserved.<br>
+        The Little Room of LoLN
 
-        <span>Illustration Archive</span>
+      </footer>
 
-      </button>
+    </main>
 
-      <button onclick="openRoom('letters')">
-
-        <img src="icon-letter.png" alt="">
-
-        <span>Little Letters</span>
-
-      </button>
-
-      <button onclick="openRoom('connect')">
-
-        <img src="icon-coffee.png" alt="">
-
-        <span>Let's Connect</span>
-
-      </button>
-
-    </nav>
-
-    <footer>
-
-      © 2026 LoLN. All rights reserved.<br>
-      The Little Room of LoLN · V.007
-
-    </footer>
-
-  </main>
+  </div>
 
 </div>
 
-<!-- ==================================
+<!-- =====================================
      01 / Everyday Goods
-     ================================== -->
+     ===================================== -->
 
 <dialog id="goods"
         aria-labelledby="goods-title">
@@ -1024,9 +1118,9 @@ dialog p {
 
 </dialog>
 
-<!-- ==================================
+<!-- =====================================
      02 / Illustration Archive
-     ================================== -->
+     ===================================== -->
 
 <dialog id="archive"
         aria-labelledby="archive-title">
@@ -1073,9 +1167,9 @@ dialog p {
 
 </dialog>
 
-<!-- ==================================
+<!-- =====================================
      03 / Little Letters
-     ================================== -->
+     ===================================== -->
 
 <dialog id="letters"
         aria-labelledby="letters-title">
@@ -1128,9 +1222,9 @@ dialog p {
 
 </dialog>
 
-<!-- ==================================
+<!-- =====================================
      04 / Let's Connect
-     ================================== -->
+     ===================================== -->
 
 <dialog id="connect"
         aria-labelledby="connect-title">
@@ -1199,87 +1293,104 @@ dialog p {
      aria-live="polite">
   </p>
 
-  <p><em>We'd love to hear from you!</em></p>
+  <p>
+    <em>We'd love to hear from you!</em>
+  </p>
 
 </dialog>
 
 <script>
 
-/* ==================================
-   Adaptive mirrored background
-   ================================== */
+/* =====================================
+   Master canvas scaling
 
-const scene = document.getElementById('scene');
+   One scale for the entire composition.
+   Background uses the same scale.
+   ===================================== */
 
-const background =
-  document.getElementById('background');
+function resizeCanvas() {
 
-let previousTileCount = 0;
+  const BASE_WIDTH = 340;
+  const BASE_HEIGHT = 495;
 
-function buildBackground() {
+  const viewportWidth =
+    document.documentElement.clientWidth;
 
-  const sceneWidth = scene.clientWidth;
-  const sceneHeight = scene.clientHeight;
+  const viewportHeight =
+    window.innerHeight;
 
-  const tileWidth =
-    sceneHeight * 1023 / 1486;
+  const widthScale =
+    viewportWidth / BASE_WIDTH;
 
-  if (tileWidth <= 0) return;
+  const heightScale =
+    viewportHeight / BASE_HEIGHT;
 
-  let count =
-    Math.ceil(sceneWidth / tileWidth) + 2;
+  let scale;
 
-  // Keep the original artwork centered.
+  /*
+    Portrait:
+    Fill available height when possible.
+    Allow only a limited amount of
+    horizontal background cropping.
+  */
 
-  if (count % 2 === 0) {
-    count++;
+  if (viewportHeight >= viewportWidth) {
+
+    scale = Math.min(
+      widthScale * 1.28,
+      Math.max(widthScale, heightScale)
+    );
+
+  } else {
+
+    /*
+      Landscape and desktop:
+      Preserve a readable minimum size.
+      Extend the background horizontally.
+      Short landscape screens can scroll.
+    */
+
+    scale = Math.min(
+      widthScale * 1.28,
+      Math.max(1.4, heightScale)
+    );
+
   }
 
-  if (count === previousTileCount) return;
+  const root = document.documentElement;
 
-  previousTileCount = count;
+  root.style.setProperty(
+    '--scale',
+    scale
+  );
 
-  const center = Math.floor(count / 2);
+  root.style.setProperty(
+    '--canvas-width',
+    `${BASE_WIDTH * scale}px`
+  );
 
-  background.replaceChildren();
-
-  for (let i = 0; i < count; i++) {
-
-    const tile = document.createElement('div');
-
-    tile.className = 'tile';
-
-    if (Math.abs(i - center) % 2 === 1) {
-
-      tile.classList.add('mirror');
-
-    }
-
-    background.appendChild(tile);
-
-  }
+  root.style.setProperty(
+    '--canvas-height',
+    `${BASE_HEIGHT * scale}px`
+  );
 
 }
 
-buildBackground();
+resizeCanvas();
 
 window.addEventListener(
   'resize',
-  buildBackground
+  resizeCanvas
 );
 
-if ('ResizeObserver' in window) {
+window.addEventListener(
+  'pageshow',
+  resizeCanvas
+);
 
-  const observer =
-    new ResizeObserver(buildBackground);
-
-  observer.observe(scene);
-
-}
-
-/* ==================================
+/* =====================================
    Language switch
-   ================================== */
+   ===================================== */
 
 let currentLanguage = 'en';
 
@@ -1315,9 +1426,9 @@ function setLanguage(lang) {
 
 }
 
-/* ==================================
+/* =====================================
    Popup windows
-   ================================== */
+   ===================================== */
 
 function openRoom(id) {
 
@@ -1372,9 +1483,9 @@ document.querySelectorAll('dialog').forEach(dialog => {
 
 });
 
-/* ==================================
+/* =====================================
    Talk to the little bear
-   ================================== */
+   ===================================== */
 
 const bearQuotes = {
 
@@ -1445,9 +1556,9 @@ function talkToBear() {
 
 }
 
-/* ==================================
-   Copy Rednote account ID
-   ================================== */
+/* =====================================
+   Copy Rednote ID
+   ===================================== */
 
 async function copyRednote() {
 
@@ -1471,6 +1582,8 @@ async function copyRednote() {
   }
 
 }
+
+console.info('LoLN V.009 — The Master Layout');
 
 </script>
 
