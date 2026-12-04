@@ -5,171 +5,497 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#40271c">
-<title>hey, LoLN!</title>
 <meta name="description" content="LoLN — Independent design brand. Goods for everyday awareness.">
+<title>Hey, LoLN!</title>
+
 <style>
 :root {
-  --paper: #fff9e8;
   --ink: #40271c;
+  --paper: #fff9e8;
   --yellow: #ffe34f;
+  --blue: #b5d5df;
   --pink: #f5bfcf;
-  --blue: #a8cddc;
   --green: #c6cf8e;
 }
+
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
+  background: var(--ink) url('room.png') center / cover no-repeat fixed;
   color: var(--ink);
-  font-family: Arial, Helvetica, sans-serif;
-  background: #40271c url('room.png') center / cover fixed;
+  font-family: Helvetica, Arial, sans-serif;
 }
-button, input, a { font: inherit; }
-button, a { -webkit-tap-highlight-color: transparent; }
+
+button, a, input {
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
 button { cursor: pointer; }
+
+button:focus-visible, a:focus-visible {
+  outline: 3px solid #bd2248;
+  outline-offset: 4px;
+}
+
 .room {
   min-height: 100svh;
-  max-width: 480px;
+  width: min(100%, 480px);
   margin: auto;
-  padding: 24px;
+  padding: 20px 25px 16px;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
+
+/* Brand introduction */
+
 .welcome {
+  position: relative;
+  padding: 23px 22px 18px;
   background: var(--paper);
-  padding: 24px;
-  box-shadow: 5px 6px 0 #0003;
+  box-shadow: 4px 5px 0 #24130935;
+  transform: rotate(-1.5deg);
+  border-radius: 2px 3px 5px 2px;
 }
+
+.welcome::before {
+  content: "";
+  position: absolute;
+  width: 92px;
+  height: 24px;
+  background: #efb2c6d9;
+  top: -12px;
+  left: calc(50% - 46px);
+  transform: rotate(4deg);
+  clip-path: polygon(2% 0, 100% 4%, 97% 100%, 0 95%);
+}
+
+.topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .eyebrow {
-  font-size: 10px;
-  letter-spacing: 2px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
 }
-h1 {
-  font-size: clamp(38px, 11vw, 58px);
-  letter-spacing: -3px;
-  margin: 12px 0;
-  line-height: 1;
+
+.languages {
+  display: flex;
+  gap: 6px;
 }
-h2 { font-size: 22px; }
-p {
-  font-size: 14px;
-  line-height: 1.65;
+
+.languages button {
+  background: none;
+  border: 0;
+  padding: 5px 3px;
+  font-size: 10px;
+  color: var(--ink);
+  opacity: .55;
 }
+
+.languages button.active {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Crop the transparent space around the handwritten logo */
+
+.brand-title {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 4.4 / 1;
+  margin: 9px 0 8px;
+}
+
+.brand-title img {
+  position: absolute;
+  width: 108%;
+  height: auto;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.tagline {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 15px;
+  margin: 7px 0 13px;
+}
+
+.intro {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 10px;
+}
+
+.belief {
+  font-size: 12px;
+  margin: 10px 0 5px;
+}
+
 .slogan {
   font-family: Georgia, serif;
-  font-size: 22px;
   font-style: italic;
+  font-size: 22px;
+  margin: 5px 0 0;
 }
-.korean {
-  font-size: 12px;
-  opacity: .8;
+
+[hidden] {
+  display: none !important;
 }
-.bear {
-  display: block;
-  width: 72%;
-  max-height: 220px;
-  object-fit: contain;
-  margin: -10px auto;
+
+/* The little bear */
+
+.bear-area {
+  position: relative;
+  width: 100%;
+  height: clamp(175px, 25svh, 265px);
+  margin: 5px 0 0;
+}
+
+.bear-button {
+  position: absolute;
+  width: min(83%, 300px);
+  aspect-ratio: 1.12 / 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.bear-button img {
+  position: absolute;
+  width: 100%;
+  height: auto;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   animation: breathe 5s ease-in-out infinite;
 }
+
 @keyframes breathe {
-  0%, 100% { transform: rotate(-2deg); }
-  50% { transform: rotate(2deg) translateY(-5px); }
+  0%, 100% {
+    transform: translate(-50%, -50%) rotate(-2deg);
+  }
+  50% {
+    transform: translate(-50%, -52%) rotate(2deg);
+  }
 }
+
+.bear-button.bounce img {
+  animation: bounce .55s ease;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translate(-50%, -50%);
+  }
+  40% {
+    transform: translate(-50%, -56%) rotate(-7deg) scale(1.04);
+  }
+  70% {
+    transform: translate(-50%, -50%) rotate(5deg);
+  }
+}
+
+.speech {
+  position: absolute;
+  top: 0;
+  right: -5px;
+  max-width: 180px;
+  background: var(--paper);
+  padding: 10px 13px;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 13px;
+  border-radius: 12px 14px 12px 3px;
+  box-shadow: 2px 3px 0 #40271c33;
+  transform: rotate(3deg);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Hand-drawn navigation */
+
 .menu {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 14px;
+  gap: 10px 13px;
 }
+
 .menu button {
-  min-height: 75px;
-  border: 1px solid var(--ink);
-  color: var(--ink);
-  text-align: left;
-  padding: 14px;
-  box-shadow: 3px 3px 0 #0004;
-  transition: transform .2s;
-}
-.menu button:hover {
-  transform: translateY(-3px);
-}
-.menu button:active {
-  transform: translateY(2px);
-}
-.menu strong {
-  display: block;
-  font-size: 14px;
-}
-.menu small {
-  display: block;
-  margin-top: 6px;
-  font-size: 11px;
-}
-footer {
-  margin-top: 22px;
-  text-align: center;
-  font-size: 10px;
-  color: white;
-  text-shadow: 0 1px 4px #000;
-}
-dialog {
-  border: 1px solid var(--ink);
+  min-height: 85px;
+  padding: 9px 6px 12px;
+  border: 0;
+  border-radius: 2px 5px 3px 4px;
   background: var(--paper);
   color: var(--ink);
-  width: min(90vw, 560px);
-  max-height: 85svh;
-  padding: 26px;
-  box-shadow: 7px 7px 0 #0004;
-  overflow-y: auto;
+  box-shadow: 3px 4px 0 #40271c40;
+  transition: transform .2s, box-shadow .2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
 }
+
+.menu button:nth-child(1) {
+  background: var(--yellow);
+  transform: rotate(-2.5deg);
+}
+
+.menu button:nth-child(2) {
+  background: var(--blue);
+  transform: rotate(2deg);
+}
+
+.menu button:nth-child(3) {
+  background: var(--pink);
+  transform: rotate(1.5deg);
+}
+
+.menu button:nth-child(4) {
+  background: var(--green);
+  transform: rotate(-2deg);
+}
+
+.menu button:hover {
+  transform: translateY(-4px) rotate(0deg);
+  box-shadow: 4px 7px 0 #40271c40;
+}
+
+.menu button:active {
+  transform: scale(.97);
+}
+
+.menu img {
+  width: 50px;
+  height: 43px;
+  object-fit: contain;
+}
+
+.menu span {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: clamp(12px, 3.6vw, 16px);
+  line-height: 1.2;
+}
+
+footer {
+  align-self: center;
+  margin-top: 18px;
+  padding: 6px 12px;
+  background: #40271cdd;
+  color: var(--paper);
+  text-align: center;
+  font-size: 9px;
+  line-height: 1.6;
+  transform: rotate(-1deg);
+}
+
+/* Little popup windows */
+
+dialog {
+  width: min(91vw, 550px);
+  max-height: 86svh;
+  padding: 25px;
+  overflow-y: auto;
+  border: none;
+  border-radius: 3px 7px 4px 5px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 6px 7px 0 #20120950;
+}
+
+dialog[open] {
+  animation: appear .22s ease-out;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 dialog::backdrop {
   background: #251710bb;
   backdrop-filter: blur(4px);
 }
+
+body.modal-open {
+  overflow: hidden;
+}
+
 .close {
   float: right;
-  background: transparent;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: #40271c0d;
   color: var(--ink);
-  border: 1px solid var(--ink);
-  width: 40px;
-  height: 40px;
-  font-size: 23px;
+  border-radius: 45% 52% 46% 49%;
+  font-family: Georgia, serif;
+  font-size: 27px;
+  transform: rotate(5deg);
 }
+
+.dialog-icon {
+  width: 64px;
+  height: 55px;
+  object-fit: contain;
+  display: block;
+  margin-bottom: 12px;
+}
+
+dialog h2 {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: normal;
+  font-size: 29px;
+  margin: 8px 0 14px;
+}
+
+dialog h3 {
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: normal;
+  margin: 24px 0 10px;
+}
+
+dialog p {
+  font-size: 14px;
+  line-height: 1.65;
+}
+
 .artwork {
   display: block;
   width: 100%;
-  margin: 15px 0;
+  height: auto;
+  margin: 10px 0;
+  border-radius: 2px;
 }
+
 .goods {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 12px;
+  margin-top: 20px;
 }
-.goods div {
-  background: #efe6d2;
-  padding: 18px 12px;
-  font-size: 14px;
+
+.product {
+  background: #eee5d0;
+  padding: 12px;
 }
-.goods small {
+
+.product img {
   display: block;
-  margin-top: 7px;
-  font-size: 10px;
+  width: 100%;
+  height: 120px;
+  object-fit: contain;
+  margin-bottom: 10px;
 }
+
+.product strong {
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-weight: normal;
+}
+
+.product small {
+  display: block;
+  font-size: 10px;
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.product.concept {
+  min-height: 95px;
+  background: #f5e4bd;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
 .link {
   display: block;
-  text-decoration: none;
-  color: var(--ink);
-  border: 1px solid var(--ink);
-  padding: 14px;
+  width: 100%;
+  padding: 12px 15px;
   margin: 10px 0;
+  border: 1px solid #40271c70;
+  border-radius: 2px 4px 3px 2px;
+  text-decoration: none;
+  text-align: left;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.6;
   overflow-wrap: anywhere;
 }
-.link:hover { background: var(--yellow); }
+
+.link:hover {
+  background: var(--yellow);
+}
+
+.note {
+  background: #f5e4bd;
+  padding: 15px;
+  font-family: Georgia, serif;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+@media (min-width: 700px) {
+  .room {
+    max-width: 460px;
+    padding-top: 35px;
+    padding-bottom: 25px;
+  }
+}
+
+@media (max-height: 720px) {
+  .room {
+    padding-top: 18px;
+    padding-bottom: 12px;
+  }
+  .welcome {
+    padding: 20px 18px 15px;
+  }
+  .bear-area {
+    height: 175px;
+  }
+  .bear-button {
+    width: min(72%, 225px);
+  }
+  .menu button {
+    min-height: 75px;
+  }
+  .menu img {
+    height: 36px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .bear { animation: none; }
-  * { transition: none !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 </style>
 </head>
@@ -179,150 +505,308 @@ dialog::backdrop {
 <main class="room">
 
   <section class="welcome">
-    <div class="eyebrow">Law of Large Numbers</div>
-    <h1>hey, LoLN!</h1>
-    <p><strong>Goods for everyday awareness.</strong></p>
 
-    <p>LoLN is an independent design brand exploring everyday life through original illustrations, objects, and small creative experiments.</p>
+    <div class="topline">
+      <div class="eyebrow">Law of Large Numbers</div>
+      <div class="languages" aria-label="Language">
+        <button id="btn-en" class="active"
+          aria-pressed="true"
+          onclick="setLanguage('en')">EN</button>
+        <button id="btn-ko"
+          aria-pressed="false"
+          onclick="setLanguage('ko')">한국어</button>
+      </div>
+    </div>
 
-    <p class="korean" lang="ko">
-      LoLN은 일상의 작은 순간들을 오리지널 일러스트레이션과 다양한 생활 소품으로 표현하는 독립 디자인 브랜드입니다.
+    <h1 class="brand-title">
+      <img src="hey-loln.png" alt="Hey, LoLN!">
+    </h1>
+
+    <p class="tagline">
+      Goods for everyday awareness.
     </p>
 
-    <p>We believe little things add up.</p>
-    <div class="slogan">Patterns accumulate.</div>
+    <div id="intro-en" lang="en">
+      <p class="intro">
+        LoLN is an independent design brand exploring everyday life through original illustrations, objects, and small creative experiments.
+      </p>
+      <p class="belief">
+        We believe little things add up.
+      </p>
+    </div>
+
+    <div id="intro-ko" lang="ko" hidden>
+      <p class="intro">
+        LoLN은 일상의 작은 순간들을 관찰하고,
+        오리지널 일러스트레이션과 다양한 생활 소품으로
+        표현하는 독립 디자인 브랜드입니다.
+      </p>
+      <p class="belief">
+        작은 것들이 모여 일상을 만들어 갑니다.
+      </p>
+    </div>
+
+    <p class="slogan">Patterns accumulate.</p>
+
   </section>
 
-  <img class="bear" src="bear.png"
-       alt="LoLN's little bear"
-       onerror="this.hidden=true;this.style.display='none'">
+  <div class="bear-area">
+
+    <div id="speech" class="speech"
+         aria-live="polite" hidden></div>
+
+    <button class="bear-button" id="bear"
+      onclick="talkToBear()"
+      aria-label="Say hello to the little bear">
+
+      <img src="bear.png"
+           alt="LoLN's little bear">
+
+    </button>
+
+  </div>
 
   <nav class="menu" aria-label="Explore LoLN">
 
-    <button style="background:var(--yellow)"
-      onclick="openRoom('goods')">
-      <strong>Everyday Goods ↗</strong>
-      <small>Little things for life.</small>
+    <button onclick="openRoom('goods')">
+      <img src="icon-bag.png" alt="">
+      <span>Everyday Goods</span>
     </button>
 
-    <button style="background:var(--blue)"
-      onclick="openRoom('archive')">
-      <strong>Illustration Archive ↗</strong>
-      <small>Our little world.</small>
+    <button onclick="openRoom('archive')">
+      <img src="icon-book.png" alt="">
+      <span>Illustration Archive</span>
     </button>
 
-    <button style="background:var(--pink)"
-      onclick="openRoom('letters')">
-      <strong>Little Letters ↗</strong>
-      <small>Little things worth sharing.</small>
+    <button onclick="openRoom('letters')">
+      <img src="icon-letter.png" alt="">
+      <span>Little Letters</span>
     </button>
 
-    <button style="background:var(--green)"
-      onclick="openRoom('connect')">
-      <strong>Let's Connect ↗</strong>
-      <small>Say a little hello!</small>
+    <button onclick="openRoom('connect')">
+      <img src="icon-coffee.png" alt="">
+      <span>Let's Connect</span>
     </button>
 
   </nav>
 
   <footer>
     © 2026 LoLN. All rights reserved.<br>
-    The Little Room of LoLN · V.001
+    The Little Room of LoLN · V.002
   </footer>
 
 </main>
 
+<!-- 01 / Everyday Goods -->
+
 <dialog id="goods" aria-labelledby="goods-title">
-  <button class="close" aria-label="Close" onclick="this.closest('dialog').close()">×</button>
+
+  <button class="close" aria-label="Close"
+    onclick="this.closest('dialog').close()">×</button>
+
+  <img class="dialog-icon" src="icon-bag.png" alt="">
+
   <div class="eyebrow">01 / Collection</div>
+
   <h2 id="goods-title">Everyday Goods</h2>
+
   <p>Little objects for everyday awareness.</p>
 
   <div class="goods">
-    <div>Postcards<small>Original designs</small></div>
-    <div>Stickers<small>Original designs</small></div>
-    <div>Apparel<small>Product concept</small></div>
-    <div>Tote Bags<small>Product concept</small></div>
-    <div>Planner Kits<small>Product concept</small></div>
+
+    <div class="product">
+      <img src="bear-room.png"
+           alt="Original bear postcard artwork">
+      <strong>Postcards</strong>
+      <small>Original illustration designs</small>
+    </div>
+
+    <div class="product">
+      <img src="monkey-sticker.jpg"
+           alt="Original monkey sticker artwork">
+      <strong>Stickers</strong>
+      <small>Original illustration designs</small>
+    </div>
+
+    <div class="product concept">
+      <strong>Apparel</strong>
+      <small>Product concept · In development</small>
+    </div>
+
+    <div class="product concept">
+      <strong>Tote Bags</strong>
+      <small>Product concept · In development</small>
+    </div>
+
+    <div class="product concept">
+      <strong>Planner Kits</strong>
+      <small>Product concept · In development</small>
+    </div>
+
   </div>
 
-  <p>More little things are growing...</p>
+  <p><em>More little things are growing...</em></p>
 
   <a class="link" href="mailto:heyloln@hotmail.com">
-    Product & Partnership Inquiries ↗
+    Product &amp; Partnership Inquiries ↗
   </a>
+
 </dialog>
 
+<!-- 02 / Illustration Archive -->
+
 <dialog id="archive" aria-labelledby="archive-title">
-  <button class="close" aria-label="Close" onclick="this.closest('dialog').close()">×</button>
+
+  <button class="close" aria-label="Close"
+    onclick="this.closest('dialog').close()">×</button>
+
+  <img class="dialog-icon" src="icon-book.png" alt="">
+
   <div class="eyebrow">02 / Original Works</div>
+
   <h2 id="archive-title">Illustration Archive</h2>
 
   <h3>001 / The Reading Room</h3>
+
   <img class="artwork" src="bear-room.png"
-       alt="The Reading Room illustration">
+       alt="The Reading Room illustration"
+       loading="lazy">
 
   <h3>002 / Read More Books</h3>
-  <img class="artwork" src="monkey.jpg"
-       alt="Read More Books illustration">
-  <img class="artwork" src="monkey-sticker.jpg"
-       alt="Monkey illustration and sticker designs">
 
-  <p>To be continued...</p>
+  <img class="artwork" src="monkey.png"
+       alt="Read More Books illustration"
+       loading="lazy"
+       onerror="this.onerror=null;this.src='monkey.jpg'">
+
+  <img class="artwork" src="monkey-sticker.jpg"
+       alt="Monkey illustration and sticker designs"
+       loading="lazy">
+
+  <p><em>To be continued...</em></p>
+
 </dialog>
 
+<!-- 03 / Newsletter -->
+
 <dialog id="letters" aria-labelledby="letters-title">
-  <button class="close" aria-label="Close" onclick="this.closest('dialog').close()">×</button>
+
+  <button class="close" aria-label="Close"
+    onclick="this.closest('dialog').close()">×</button>
+
+  <img class="dialog-icon" src="icon-letter.png" alt="">
+
   <div class="eyebrow">03 / Newsletter</div>
+
   <h2 id="letters-title">Little Letters from LoLN.</h2>
 
   <p>New illustrations, little thoughts, and things in progress.</p>
 
-  <p>Occasional letters about new goods, exhibitions, and the little things that accumulate.</p>
+  <p>
+    Occasional letters about new goods, exhibitions,
+    and the little things that accumulate.
+  </p>
 
-  <p><em>Our little mailbox is coming soon.</em></p>
+  <div class="note">
+    Our little mailbox is coming soon.
+    <br><br>
+    In the meantime, follow us on Instagram!
+  </div>
 
-  <a class="link" href="https://www.instagram.com/heyyyloln/">
-    Follow our journey on Instagram ↗
+  <a class="link"
+     href="https://www.instagram.com/heyyyloln/">
+    Instagram · @heyyyloln ↗
   </a>
+
 </dialog>
 
+<!-- 04 / Contact -->
+
 <dialog id="connect" aria-labelledby="connect-title">
-  <button class="close" aria-label="Close" onclick="this.closest('dialog').close()">×</button>
+
+  <button class="close" aria-label="Close"
+    onclick="this.closest('dialog').close()">×</button>
+
+  <img class="dialog-icon" src="icon-coffee.png" alt="">
+
   <div class="eyebrow">04 / Contact</div>
+
   <h2 id="connect-title">Let's Connect</h2>
 
   <p><strong>Let's make little things together.</strong></p>
 
-  <p>Open to retail partnerships, stockist inquiries, creative collaborations and exhibitions.</p>
+  <p>
+    Open to retail partnerships, stockist inquiries,
+    creative collaborations and exhibitions.
+  </p>
 
-  <p lang="ko">입점, 유통, 디자인 협업 및 전시 관련 문의를 환영합니다.</p>
+  <p lang="ko">
+    입점, 유통, 디자인 협업 및 전시 관련 문의를 환영합니다.
+  </p>
 
-  <a class="link" href="mailto:heyloln@hotmail.com">
-    Email ↗<br>heyloln@hotmail.com
+  <a class="link"
+     href="mailto:heyloln@hotmail.com?subject=Hello%20LoLN">
+    Email ↗<br>
+    heyloln@hotmail.com
   </a>
 
-  <a class="link" href="https://www.instagram.com/heyyyloln/">
-    Instagram ↗<br>@heyyyloln
+  <a class="link"
+     href="https://www.instagram.com/heyyyloln/">
+    Instagram ↗<br>
+    @heyyyloln
   </a>
 
-  <div class="link">
+  <button class="link" id="rednote-copy"
+          onclick="copyRednote()">
     Rednote / 小红书<br>
-    cheshwagandha
-  </div>
+    cheshwagandha · Copy ID
+  </button>
 
-  <p>We'd love to hear from you!</p>
+  <p id="copy-status" aria-live="polite"></p>
+
+  <p><em>We'd love to hear from you!</em></p>
+
 </dialog>
 
 <script>
+
+/* Language switch */
+
+let currentLanguage = 'en';
+
+function setLanguage(lang) {
+  currentLanguage = lang;
+
+  document.getElementById('intro-en').hidden = lang !== 'en';
+  document.getElementById('intro-ko').hidden = lang !== 'ko';
+
+  ['en', 'ko'].forEach(code => {
+    const button = document.getElementById('btn-' + code);
+    button.classList.toggle('active', lang === code);
+    button.setAttribute('aria-pressed', String(lang === code));
+  });
+
+  document.getElementById('speech').hidden = true;
+}
+
+/* Popup windows */
+
 function openRoom(id) {
   document.getElementById(id).showModal();
+  document.body.classList.add('modal-open');
 }
 
 document.querySelectorAll('dialog').forEach(dialog => {
+
+  dialog.addEventListener('close', () => {
+    document.body.classList.remove('modal-open');
+  });
+
   dialog.addEventListener('click', event => {
     if (event.target === dialog) {
+
       const rect = dialog.getBoundingClientRect();
+
       if (
         event.clientX < rect.left ||
         event.clientX > rect.right ||
@@ -331,9 +815,80 @@ document.querySelectorAll('dialog').forEach(dialog => {
       ) {
         dialog.close();
       }
+
     }
   });
+
 });
+
+/* Talk to the little bear */
+
+const bearQuotes = {
+  en: [
+    'Have you read anything today?',
+    'Little things add up.',
+    'Stay curious!',
+    'One page at a time.',
+    'Have a little break.',
+    'Patterns accumulate.',
+    'A little progress is still progress.',
+    'Less scrolling, more reading!'
+  ],
+  ko: [
+    '오늘 책 읽었어요?',
+    '작은 것들이 모여요.',
+    '호기심을 잃지 마세요!',
+    '한 페이지씩 천천히.',
+    '잠깐 쉬어 가세요.'
+  ]
+};
+
+let previousQuote = '';
+let speechTimer;
+
+function talkToBear() {
+
+  const bear = document.getElementById('bear');
+  const speech = document.getElementById('speech');
+
+  const quotes = bearQuotes[currentLanguage]
+    .filter(quote => quote !== previousQuote);
+
+  const quote = quotes[
+    Math.floor(Math.random() * quotes.length)
+  ];
+
+  previousQuote = quote;
+
+  speech.textContent = quote;
+  speech.hidden = false;
+
+  bear.classList.remove('bounce');
+  void bear.offsetWidth;
+  bear.classList.add('bounce');
+
+  clearTimeout(speechTimer);
+
+  speechTimer = setTimeout(() => {
+    speech.hidden = true;
+    bear.classList.remove('bounce');
+  }, 4200);
+
+}
+
+/* Copy Rednote account ID */
+
+async function copyRednote() {
+  const status = document.getElementById('copy-status');
+
+  try {
+    await navigator.clipboard.writeText('cheshwagandha');
+    status.textContent = 'ID copied! See you on Rednote.';
+  } catch {
+    status.textContent = 'Search for cheshwagandha on Rednote.';
+  }
+}
+
 </script>
 
 </body>
