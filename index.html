@@ -10,18 +10,12 @@
 
 <style>
 
-/* ==================================
-   LoLN V.003
-   The Little Room of LoLN
-   ================================== */
+/* LoLN V.004 — Less Interface, More Illustration */
 
 :root {
   --ink: #40271c;
   --paper: #fff9e8;
-  --yellow: #ffe34f;
-  --blue: #b5d5df;
-  --pink: #f5bfcf;
-  --green: #c6cf8e;
+  --pink: #efb2c6;
 }
 
 * {
@@ -30,8 +24,8 @@
 
 body {
   margin: 0;
-  background: var(--ink) url('room.png') center / cover no-repeat fixed;
   color: var(--ink);
+  background: var(--ink) url('room.png') center / cover no-repeat fixed;
   font-family: Helvetica, Arial, sans-serif;
 }
 
@@ -46,7 +40,7 @@ button {
 
 button:focus-visible,
 a:focus-visible {
-  outline: 3px solid #bd2248;
+  outline: 2px solid #ad2448;
   outline-offset: 4px;
 }
 
@@ -54,44 +48,40 @@ a:focus-visible {
   display: none !important;
 }
 
-/* ==================================
-   Main layout
-   ================================== */
+/* Main layout */
 
 .room {
   position: relative;
   isolation: isolate;
-  min-height: 100svh;
   width: min(100%, 460px);
+  min-height: 100svh;
   margin: auto;
-  padding: 28px 25px 18px;
+  padding: 30px 26px 20px;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 
-/* ==================================
-   Welcome note
-   ================================== */
+/* Welcome note */
 
 .welcome {
   position: relative;
   z-index: 1;
-  padding: 23px 22px 24px;
   background: var(--paper);
-  box-shadow: 3px 4px 0 #24130922;
+  padding: 23px 23px 32px;
   transform: rotate(-1.8deg);
-  border-radius: 2px 3px 5px 2px;
+  border-radius: 2px 4px 3px 2px;
+  box-shadow: 3px 4px 0 #24130922;
 }
 
 .welcome::before {
   content: "";
   position: absolute;
-  width: 82px;
-  height: 22px;
+  width: 76px;
+  height: 21px;
+  top: -10px;
+  left: calc(50% - 38px);
   background: #efb2c6d9;
-  top: -11px;
-  left: calc(50% - 41px);
   transform: rotate(4deg);
   clip-path: polygon(
     2% 0,
@@ -103,14 +93,15 @@ a:focus-visible {
 
 .topline {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   gap: 8px;
 }
 
 .eyebrow {
   font-size: 9px;
-  letter-spacing: 1.4px;
+  letter-spacing: 1.5px;
+  font-weight: 400;
   text-transform: uppercase;
 }
 
@@ -122,11 +113,11 @@ a:focus-visible {
 .languages button {
   background: none;
   border: 0;
-  padding: 8px 4px;
-  min-height: 32px;
-  font-size: 11px;
+  padding: 8px 3px;
+  min-height: 34px;
+  font-size: 10px;
   color: var(--ink);
-  opacity: .65;
+  opacity: .6;
 }
 
 .languages button.active {
@@ -135,14 +126,14 @@ a:focus-visible {
   text-underline-offset: 4px;
 }
 
-/* Handwritten brand title */
+/* Original handwritten title */
 
 .brand-title {
   position: relative;
-  overflow: hidden;
   width: 100%;
   aspect-ratio: 4.2 / 1;
-  margin: 7px 0 9px;
+  overflow: hidden;
+  margin: 3px 0 10px;
 }
 
 .brand-title img {
@@ -152,92 +143,93 @@ a:focus-visible {
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-
   filter:
-    drop-shadow(0.4px 0 #40271c)
-    drop-shadow(-0.4px 0 #40271c)
-    drop-shadow(0 0.4px #40271c)
-    drop-shadow(0 -0.4px #40271c);
+    drop-shadow(.4px 0 #40271c)
+    drop-shadow(-.4px 0 #40271c)
+    drop-shadow(0 .4px #40271c)
+    drop-shadow(0 -.4px #40271c);
 }
 
 .tagline {
   font-family: Georgia, serif;
   font-style: italic;
-  font-size: 15px;
-  margin: 5px 0 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 6px 0 14px;
 }
 
 .intro {
   font-size: 13px;
   line-height: 1.7;
-  margin: 0 0 10px;
+  font-weight: 400;
+  margin: 0 0 12px;
 }
 
 .belief {
   font-size: 12px;
-  line-height: 1.5;
-  margin: 10px 0 4px;
+  line-height: 1.6;
+  margin: 10px 0 5px;
 }
 
 .slogan {
   font-family: Georgia, serif;
   font-style: italic;
-  font-size: 19px;
+  font-size: 20px;
   line-height: 1.3;
-  margin: 4px 0 0;
+  margin: 0;
 }
 
-/* ==================================
-   The little bear
-   ================================== */
+/* Bear — independent foreground layer */
 
 .bear-area {
   position: relative;
-  z-index: 3;
-  width: 100%;
-  height: clamp(210px, 27svh, 280px);
-  margin-top: -9px;
-  margin-bottom: 7px;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: -16px;
+  margin-bottom: 10px;
+  overflow: visible;
+  pointer-events: none;
 }
 
 .bear-button {
-  position: absolute;
-  width: min(85%, 305px);
+  display: block;
+  position: relative;
+  width: min(86%, 300px);
   aspect-ratio: 1.12 / 1;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  overflow: hidden;
   border: 0;
   padding: 0;
   background: transparent;
+  overflow: visible;
+  pointer-events: auto;
 }
 
 .bear-button img {
   position: absolute;
+  display: block;
   width: 100%;
   height: auto;
-  top: 50%;
   left: 50%;
+  top: 50%;
   transform: translate(-50%, -50%);
-  animation: breathe 5s ease-in-out infinite;
+  transform-origin: center center;
   pointer-events: none;
+  animation: breathe 6s ease-in-out infinite;
 }
 
 @keyframes breathe {
-
   0%, 100% {
     transform:
       translate(-50%, -50%)
-      rotate(-2deg);
+      rotate(-1.5deg);
   }
 
   50% {
     transform:
       translate(-50%, -51%)
-      rotate(2deg);
+      rotate(1.5deg);
   }
-
 }
 
 .bear-button.bounce img {
@@ -245,7 +237,6 @@ a:focus-visible {
 }
 
 @keyframes bounce {
-
   0%, 100% {
     transform: translate(-50%, -50%);
   }
@@ -253,64 +244,63 @@ a:focus-visible {
   40% {
     transform:
       translate(-50%, -54%)
-      rotate(-5deg)
-      scale(1.02);
+      rotate(-4deg)
+      scale(1.025);
   }
 
   70% {
     transform:
       translate(-50%, -50%)
-      rotate(4deg);
+      rotate(3deg);
   }
-
 }
-
-/* Bear's little thoughts */
 
 .speech {
   position: absolute;
-  z-index: 5;
-  top: 4px;
-  right: -5px;
-  max-width: 180px;
+  z-index: 12;
+  top: 8px;
+  right: 0;
+  max-width: 175px;
   background: var(--paper);
-  padding: 11px 14px;
+  color: var(--ink);
+  padding: 10px 13px;
   font-family: Georgia, serif;
   font-style: italic;
-  font-size: 13px;
-  line-height: 1.4;
+  font-size: 12px;
+  line-height: 1.5;
   border-radius: 12px 14px 12px 3px;
-  box-shadow: 2px 3px 0 #40271c33;
+  box-shadow: 2px 3px 0 #40271c25;
   transform: rotate(3deg);
   pointer-events: none;
 }
 
-/* ==================================
-   Hand-drawn navigation
-   ================================== */
+/* Small paper navigation cards */
 
 .menu {
   position: relative;
   z-index: 2;
+  width: min(100%, 310px);
+  align-self: center;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px 14px;
+  gap: 12px 15px;
 }
 
 .menu button {
-  min-height: 100px;
-  padding: 10px 6px 9px;
-  border: 0;
-  border-radius: 2px 4px 2px 5px;
+  min-width: 0;
+  min-height: 88px;
+  border: none;
+  padding: 9px 6px 10px;
   background: var(--paper);
   color: var(--ink);
-  box-shadow: 2px 3px 0 #40271c22;
+  border-radius: 2px 4px 2px 3px;
+  box-shadow: 2px 3px 0 #40271c25;
 
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  gap: 4px;
+  align-items: center;
+  gap: 7px;
 
   transition:
     transform .2s,
@@ -318,78 +308,81 @@ a:focus-visible {
 }
 
 .menu button:nth-child(1) {
-  background: var(--yellow);
-  transform: rotate(-2.5deg);
+  transform: rotate(-3deg);
 }
 
 .menu button:nth-child(2) {
-  background: var(--blue);
   transform: rotate(2deg);
 }
 
 .menu button:nth-child(3) {
-  background: var(--pink);
   transform: rotate(1.5deg);
 }
 
 .menu button:nth-child(4) {
-  background: var(--green);
   transform: rotate(-2deg);
 }
 
 .menu button:hover {
-  transform: translateY(-3px) rotate(0);
-  box-shadow: 3px 4px 0 #40271c30;
+  transform: translateY(-4px) rotate(0);
+  box-shadow: 3px 5px 0 #40271c30;
 }
 
 .menu button:active {
-  transform: scale(.97);
+  transform: scale(.96);
 }
 
-/* Larger artwork, smaller labels */
+/* Original icons */
 
 .menu img {
   display: block;
-  width: 78px;
-  height: 61px;
+  width: 72px;
+  height: 51px;
   object-fit: contain;
 
   filter:
-    drop-shadow(0.45px 0 #40271c)
-    drop-shadow(-0.45px 0 #40271c)
-    drop-shadow(0 0.25px #40271c)
-    drop-shadow(0 -0.25px #40271c);
+    drop-shadow(.35px 0 #40271c)
+    drop-shadow(-.35px 0 #40271c)
+    drop-shadow(0 .25px #40271c)
+    drop-shadow(0 -.25px #40271c);
 }
+
+/* Small uppercase navigation labels */
 
 .menu span {
-  font-family: Georgia, serif;
-  font-style: italic;
-  font-size: 12px;
-  font-weight: normal;
-  letter-spacing: .1px;
-  line-height: 1.3;
+  font-family: Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  text-transform: uppercase;
+  font-size: 9px;
+  letter-spacing: 1.05px;
+  line-height: 1.45;
+  text-align: center;
 }
 
-/* ==================================
-   Footer
-   ================================== */
+.menu button:nth-child(2) span {
+  font-size: 8.5px;
+  letter-spacing: .65px;
+}
+
+/* Footer */
 
 footer {
-  position: relative;
   align-self: center;
+  position: relative;
+  z-index: 2;
   margin-top: 18px;
   padding: 6px 10px;
   background: #40271cdd;
   color: var(--paper);
   text-align: center;
-  font-size: 9px;
+  font-size: 8px;
+  letter-spacing: .2px;
   line-height: 1.6;
   transform: rotate(-1deg);
 }
 
-/* ==================================
-   Little popup windows
-   ================================== */
+/* Popup windows */
 
 dialog {
   width: min(91vw, 550px);
@@ -409,17 +402,14 @@ dialog[open] {
 }
 
 @keyframes appear {
-
   from {
     opacity: 0;
     transform: translateY(12px) scale(.97);
   }
-
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
-
 }
 
 dialog::backdrop {
@@ -435,39 +425,34 @@ body.modal-open {
   float: right;
   width: 44px;
   height: 44px;
-  border: 0;
+  border: none;
   background: #40271c0d;
   color: var(--ink);
   border-radius: 45% 52% 46% 49%;
   font-family: Georgia, serif;
   font-size: 27px;
-  transform: rotate(5deg);
 }
 
 .dialog-icon {
+  display: block;
   width: 75px;
   height: 65px;
   object-fit: contain;
-  display: block;
   margin-bottom: 12px;
-
-  filter:
-    drop-shadow(0.4px 0 #40271c)
-    drop-shadow(-0.4px 0 #40271c);
 }
 
 dialog h2 {
   font-family: Georgia, serif;
-  font-style: italic;
   font-weight: normal;
+  font-style: italic;
   font-size: 26px;
   margin: 8px 0 14px;
 }
 
 dialog h3 {
   font-family: Georgia, serif;
-  font-size: 17px;
   font-weight: normal;
+  font-size: 18px;
   margin: 24px 0 10px;
 }
 
@@ -484,9 +469,7 @@ dialog p {
   border-radius: 2px;
 }
 
-/* ==================================
-   Everyday Goods
-   ================================== */
+/* Product collection */
 
 .goods {
   display: grid;
@@ -529,9 +512,7 @@ dialog p {
   justify-content: center;
 }
 
-/* ==================================
-   Links & notes
-   ================================== */
+/* Links and notes */
 
 .link {
   display: block;
@@ -550,7 +531,7 @@ dialog p {
 }
 
 .link:hover {
-  background: var(--yellow);
+  background: #f5e4bd;
 }
 
 .note {
@@ -561,60 +542,45 @@ dialog p {
   line-height: 1.6;
 }
 
-/* ==================================
-   Responsive layout
-   ================================== */
+/* Responsive layout */
 
 @media (min-width: 700px) {
-
   .room {
-    max-width: 460px;
     padding-top: 35px;
     padding-bottom: 25px;
   }
-
 }
 
 @media (max-width: 375px) {
-
   .room {
     padding-left: 21px;
     padding-right: 21px;
   }
 
   .welcome {
-    padding: 20px 17px 24px;
+    padding: 20px 17px 30px;
   }
 
-  .brand-title {
-    aspect-ratio: 4.1 / 1;
+  .menu {
+    width: min(100%, 290px);
+    gap: 10px 12px;
   }
 
   .menu span {
-    font-size: 11px;
+    font-size: 8.5px;
+    letter-spacing: .7px;
   }
-
-  .menu img {
-    width: 68px;
-    height: 54px;
-  }
-
 }
 
 @media (max-height: 720px) {
-
   .room {
     padding-top: 22px;
-    padding-bottom: 14px;
+    padding-bottom: 15px;
   }
 
   .welcome {
     padding-top: 18px;
-    padding-bottom: 22px;
-  }
-
-  .bear-area {
-    height: 190px;
+    padding-bottom: 28px;
   }
 
   .bear-button {
@@ -622,23 +588,23 @@ dialog p {
   }
 
   .menu button {
-    min-height: 88px;
+    min-height: 80px;
   }
 
   .menu img {
-    width: 68px;
-    height: 49px;
+    height: 45px;
   }
 
+  footer {
+    margin-top: 14px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   *, *::before, *::after {
     animation: none !important;
     transition: none !important;
   }
-
 }
 
 </style>
@@ -648,7 +614,7 @@ dialog p {
 
 <main class="room">
 
-  <!-- Welcome to LoLN -->
+  <!-- Welcome note -->
 
   <section class="welcome">
 
@@ -724,12 +690,6 @@ dialog p {
 
   <div class="bear-area">
 
-    <div id="speech"
-         class="speech"
-         aria-live="polite"
-         hidden>
-    </div>
-
     <button class="bear-button"
             id="bear"
             onclick="talkToBear()"
@@ -739,6 +699,12 @@ dialog p {
            alt="LoLN's little bear">
 
     </button>
+
+    <div id="speech"
+         class="speech"
+         aria-live="polite"
+         hidden>
+    </div>
 
   </div>
 
@@ -782,16 +748,15 @@ dialog p {
 
   <footer>
     © 2026 LoLN. All rights reserved.<br>
-    The Little Room of LoLN · V.003
+    The Little Room of LoLN · V.004
   </footer>
 
 </main>
 
-<!-- ==================================
-     01 / Everyday Goods
-     ================================== -->
+<!-- 01 / Everyday Goods -->
 
-<dialog id="goods" aria-labelledby="goods-title">
+<dialog id="goods"
+        aria-labelledby="goods-title">
 
   <button class="close"
           aria-label="Close"
@@ -843,9 +808,7 @@ dialog p {
 
       <strong>Apparel</strong>
 
-      <small>
-        Product concept · In development
-      </small>
+      <small>Product concept · In development</small>
 
     </div>
 
@@ -853,9 +816,7 @@ dialog p {
 
       <strong>Tote Bags</strong>
 
-      <small>
-        Product concept · In development
-      </small>
+      <small>Product concept · In development</small>
 
     </div>
 
@@ -863,17 +824,13 @@ dialog p {
 
       <strong>Planner Kits</strong>
 
-      <small>
-        Product concept · In development
-      </small>
+      <small>Product concept · In development</small>
 
     </div>
 
   </div>
 
-  <p>
-    <em>More little things are growing...</em>
-  </p>
+  <p><em>More little things are growing...</em></p>
 
   <a class="link"
      href="mailto:heyloln@hotmail.com?subject=LoLN%20Partnership%20Inquiry">
@@ -884,9 +841,7 @@ dialog p {
 
 </dialog>
 
-<!-- ==================================
-     02 / Illustration Archive
-     ================================== -->
+<!-- 02 / Illustration Archive -->
 
 <dialog id="archive"
         aria-labelledby="archive-title">
@@ -933,9 +888,7 @@ dialog p {
 
 </dialog>
 
-<!-- ==================================
-     03 / Little Letters
-     ================================== -->
+<!-- 03 / Little Letters -->
 
 <dialog id="letters"
         aria-labelledby="letters-title">
@@ -970,13 +923,9 @@ dialog p {
   </p>
 
   <div class="note">
-
     Our little mailbox is coming soon.
-
     <br><br>
-
     In the meantime, follow us on Instagram!
-
   </div>
 
   <a class="link"
@@ -988,9 +937,7 @@ dialog p {
 
 </dialog>
 
-<!-- ==================================
-     04 / Let's Connect
-     ================================== -->
+<!-- 04 / Let's Connect -->
 
 <dialog id="connect"
         aria-labelledby="connect-title">
@@ -1057,17 +1004,13 @@ dialog p {
      aria-live="polite">
   </p>
 
-  <p>
-    <em>We'd love to hear from you!</em>
-  </p>
+  <p><em>We'd love to hear from you!</em></p>
 
 </dialog>
 
 <script>
 
-/* ==================================
-   Language switch
-   ================================== */
+/* Language switch */
 
 let currentLanguage = 'en';
 
@@ -1103,15 +1046,17 @@ function setLanguage(lang) {
 
 }
 
-/* ==================================
-   Popup windows
-   ================================== */
+/* Popup windows */
 
 function openRoom(id) {
 
-  document.getElementById(id).showModal();
+  const dialog = document.getElementById(id);
 
-  document.body.classList.add('modal-open');
+  if (!dialog.open) {
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    document.body.classList.add('modal-open');
+  }
 
 }
 
@@ -1138,9 +1083,7 @@ document.querySelectorAll('dialog').forEach(dialog => {
         event.clientY < rect.top ||
         event.clientY > rect.bottom
       ) {
-
         dialog.close();
-
       }
 
     }
@@ -1149,14 +1092,11 @@ document.querySelectorAll('dialog').forEach(dialog => {
 
 });
 
-/* ==================================
-   Talk to the little bear
-   ================================== */
+/* Talk to the little bear */
 
 const bearQuotes = {
 
   en: [
-
     'Have you read anything today?',
     'Little things add up.',
     'Stay curious!',
@@ -1165,17 +1105,14 @@ const bearQuotes = {
     'Patterns accumulate.',
     'A little progress is still progress.',
     'Less scrolling, more reading!'
-
   ],
 
   ko: [
-
     '오늘 책 읽었어요?',
     '작은 것들이 모여요.',
     '호기심을 잃지 마세요!',
     '한 페이지씩 천천히.',
     '잠깐 쉬어 가세요.'
-
   ]
 
 };
@@ -1222,9 +1159,7 @@ function talkToBear() {
 
 }
 
-/* ==================================
-   Copy Rednote ID
-   ================================== */
+/* Copy Rednote account ID */
 
 async function copyRednote() {
 
