@@ -1529,4 +1529,511 @@ console.info('LoLN V.010 — Back to the Little Room');
 /* End of V.011 refinements */
 
 </style>
+
+<!-- =====================================
+     LoLN V.012
+     Details & Languages
+     ===================================== -->
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="0"
+  height="0"
+  aria-hidden="true"
+  style="position:absolute;pointer-events:none">
+
+  <defs>
+
+    <!-- Handwritten title stroke -->
+
+    <filter
+      id="loln-title-ink"
+      x="-20%"
+      y="-20%"
+      width="140%"
+      height="140%"
+      primitiveUnits="userSpaceOnUse"
+      color-interpolation-filters="sRGB">
+
+      <feMorphology
+        in="SourceGraphic"
+        operator="dilate"
+        radius="0.35"/>
+
+    </filter>
+
+    <!-- Hand-drawn icon stroke -->
+
+    <filter
+      id="loln-icon-ink"
+      x="-20%"
+      y="-20%"
+      width="140%"
+      height="140%"
+      primitiveUnits="userSpaceOnUse"
+      color-interpolation-filters="sRGB">
+
+      <feMorphology
+        in="SourceGraphic"
+        operator="dilate"
+        radius="0.3"/>
+
+    </filter>
+
+  </defs>
+
+</svg>
+
+<style>
+
+/* =====================================
+   Consistent hand-drawn strokes
+   ===================================== */
+
+.brand-title img {
+  filter: url(#loln-title-ink);
+}
+
+.menu img,
+.dialog-icon {
+  filter: url(#loln-icon-ink);
+}
+
+/* =====================================
+   Fix language button hit areas
+   ===================================== */
+
+.brand-title {
+  pointer-events: none;
+  z-index: 1;
+}
+
+.brand-title img {
+  pointer-events: none;
+}
+
+.languages {
+  z-index: 20;
+  pointer-events: auto;
+
+  top: 8px;
+  right: 9px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 3px;
+}
+
+.languages button {
+  position: relative;
+  z-index: 21;
+
+  pointer-events: auto;
+  touch-action: manipulation;
+
+  padding: 7px 2px;
+
+  font-family:
+    Helvetica,
+    Arial,
+    sans-serif;
+
+  font-size: 6px;
+
+  line-height: 1.3;
+
+  white-space: nowrap;
+}
+
+.languages button.active {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* =====================================
+   Chinese introduction
+   ===================================== */
+
+#intro-zh .intro {
+  font-family:
+    "PingFang SC",
+    "Noto Sans SC",
+    "Microsoft YaHei",
+    sans-serif;
+
+  font-size: 7.8px;
+  line-height: 12.5px;
+}
+
+#intro-zh .belief {
+  font-family:
+    "PingFang SC",
+    "Noto Sans SC",
+    "Microsoft YaHei",
+    sans-serif;
+
+  font-size: 7.5px;
+  line-height: 1.5;
+}
+
+</style>
+
+<script>
+
+/* =====================================
+   Add Chinese language
+   ===================================== */
+
+(function () {
+
+  const languages =
+    document.querySelector('.languages');
+
+  if (!document.getElementById('btn-zh')) {
+
+    const zhButton =
+      document.createElement('button');
+
+    zhButton.id = 'btn-zh';
+    zhButton.type = 'button';
+
+    zhButton.textContent = '中文';
+
+    zhButton.setAttribute(
+      'aria-pressed', 'false'
+    );
+
+    zhButton.setAttribute(
+      'lang', 'zh-CN'
+    );
+
+    languages.appendChild(zhButton);
+
+  }
+
+  /* Create Chinese introduction */
+
+  if (!document.getElementById('intro-zh')) {
+
+    const zhIntro =
+      document.createElement('div');
+
+    zhIntro.id = 'intro-zh';
+    zhIntro.lang = 'zh-CN';
+    zhIntro.hidden = true;
+
+    zhIntro.innerHTML = `
+      <p class="intro">
+        LoLN 是一个独立原创设计品牌，
+        通过原创插画、日常物件与小小的创意实验，
+        探索日常生活。
+      </p>
+
+      <p class="belief">
+        我们相信，微小的事物终会累积成有意义的改变。
+      </p>
+    `;
+
+    const koreanIntro =
+      document.getElementById('intro-ko');
+
+    koreanIntro.after(zhIntro);
+
+  }
+
+  /* Refine Korean introduction */
+
+  document.querySelector(
+    '#intro-ko .intro'
+  ).textContent =
+    'LoLN은 일상의 작은 순간들을 관찰하고, ' +
+    '오리지널 일러스트레이션과 다양한 생활 소품, ' +
+    '작은 창작 실험을 통해 표현하는 독립 디자인 브랜드입니다.';
+
+  document.querySelector(
+    '#intro-ko .belief'
+  ).textContent =
+    '작은 것들이 모여 일상을 만들어 간다고 믿습니다.';
+
+  /* =====================================
+     Little bear — Chinese thoughts
+     ===================================== */
+
+  bearQuotes.zh = [
+
+    '今天读书了吗？',
+    '微小的事物终会累积。',
+    '保持好奇心！',
+    '一页一页慢慢来。',
+    '休息一下吧。',
+    '一点点进步也是进步。',
+    '少刷手机，多读书！',
+    '今天也有值得记录的小事。'
+
+  ];
+
+  /* =====================================
+     Popup translations
+     Keep English navigation titles
+     ===================================== */
+
+  const translations = [
+
+    {
+      selector: '#goods > p:first-of-type',
+      ko: '일상의 작은 순간을 위한 소품들.',
+      zh: '为日常觉察而设计的小小物件。'
+    },
+
+    {
+      selector: '#goods .product:nth-child(1) strong',
+      ko: '엽서',
+      zh: '明信片'
+    },
+
+    {
+      selector: '#goods .product:nth-child(2) strong',
+      ko: '스티커',
+      zh: '贴纸'
+    },
+
+    {
+      selector: '#goods .product:nth-child(3) strong',
+      ko: '의류',
+      zh: '服饰'
+    },
+
+    {
+      selector: '#goods .product:nth-child(4) strong',
+      ko: '에코백',
+      zh: '帆布包'
+    },
+
+    {
+      selector: '#goods .product:nth-child(5) strong',
+      ko: '다이어리 꾸미기 키트',
+      zh: '手帐素材包'
+    },
+
+    {
+      selector: '#goods .product:not(.concept) small',
+      ko: '오리지널 일러스트레이션 디자인',
+      zh: '原创插画设计'
+    },
+
+    {
+      selector: '#goods .product.concept small',
+      ko: '제품 기획 · 개발 중',
+      zh: '产品概念 · 开发中'
+    },
+
+    {
+      selector: '#goods > p:last-of-type em',
+      ko: '더 많은 작은 것들이 자라고 있어요...',
+      zh: '更多小小的事物正在慢慢生长……'
+    },
+
+    {
+      selector: '#goods > a.link',
+      ko: '제품 및 협업 문의 ↗',
+      zh: '产品及品牌合作咨询 ↗'
+    },
+
+    {
+      selector: '#archive > p em',
+      ko: '이야기는 계속됩니다...',
+      zh: '未完待续……'
+    },
+
+    {
+      selector: '#letters > p:nth-of-type(1)',
+      ko: '새로운 일러스트레이션, 작은 생각들, 그리고 작업 중인 이야기.',
+      zh: '新的插画、小小的想法，以及正在进行中的创作。'
+    },
+
+    {
+      selector: '#letters > p:nth-of-type(2)',
+      ko: '새로운 제품과 전시, 일상에 쌓여 가는 작은 것들에 관한 편지를 전합니다.',
+      zh: '不定期分享新产品、展览，以及日常中不断累积的小小事物。'
+    },
+
+    {
+      selector: '#letters .note',
+      ko: '작은 우체통을 준비하고 있어요. 그동안 인스타그램에서 만나요!',
+      zh: '我们的小信箱正在准备中。在此之前，欢迎在 Instagram 与我们见面！'
+    },
+
+    {
+      selector: '#connect > p:nth-of-type(1) strong',
+      ko: '함께 작은 것들을 만들어 가요.',
+      zh: '一起创造一些小而美的事物吧。'
+    },
+
+    {
+      selector: '#connect > p:nth-of-type(2)',
+      ko: '입점, 유통, 디자인 협업 및 전시 관련 문의를 환영합니다.',
+      zh: '欢迎零售入驻、渠道合作、创意合作及展览相关咨询。'
+    },
+
+    {
+      selector: '#connect > p:last-of-type em',
+      ko: '여러분의 연락을 기다립니다!',
+      zh: '期待与你建立联系！'
+    }
+
+  ];
+
+  /* Store original English content */
+
+  const translatedNodes = [];
+
+  translations.forEach(item => {
+
+    document.querySelectorAll(
+      item.selector
+    ).forEach(element => {
+
+      translatedNodes.push({
+
+        element: element,
+        en: element.innerHTML,
+        ko: item.ko,
+        zh: item.zh
+
+      });
+
+    });
+
+  });
+
+  /* =====================================
+     Replace old language switch
+     ===================================== */
+
+  window.setLanguage = function (lang) {
+
+    if (!['en', 'ko', 'zh'].includes(lang)) {
+      lang = 'en';
+    }
+
+    currentLanguage = lang;
+
+    document.documentElement.lang =
+      lang === 'zh' ? 'zh-CN' : lang;
+
+    ['en', 'ko', 'zh'].forEach(code => {
+
+      const intro =
+        document.getElementById(
+          'intro-' + code
+        );
+
+      const button =
+        document.getElementById(
+          'btn-' + code
+        );
+
+      if (intro) {
+
+        intro.hidden = code !== lang;
+
+      }
+
+      if (button) {
+
+        button.classList.toggle(
+          'active',
+          code === lang
+        );
+
+        button.setAttribute(
+          'aria-pressed',
+          String(code === lang)
+        );
+
+      }
+
+    });
+
+    /* Translate popup descriptions */
+
+    translatedNodes.forEach(item => {
+
+      if (lang === 'en') {
+
+        item.element.innerHTML = item.en;
+
+      } else {
+
+        item.element.textContent =
+          item[lang];
+
+      }
+
+    });
+
+    /* Avoid duplicate Korean description */
+
+    const extraKorean =
+      document.querySelector(
+        '#connect > p[lang="ko"]'
+      );
+
+    if (extraKorean) {
+
+      extraKorean.hidden = lang !== 'en';
+
+    }
+
+    /* Hide previous bear speech */
+
+    document.getElementById(
+      'speech'
+    ).hidden = true;
+
+    const copyStatus =
+      document.getElementById('copy-status');
+
+    if (copyStatus) {
+      copyStatus.textContent = '';
+    }
+
+  };
+
+  /* Rebind all three buttons */
+
+  ['en', 'ko', 'zh'].forEach(code => {
+
+    const button =
+      document.getElementById(
+        'btn-' + code
+      );
+
+    button.type = 'button';
+
+    button.onclick = function (event) {
+
+      event.preventDefault();
+      event.stopPropagation();
+
+      window.setLanguage(code);
+
+    };
+
+  });
+
+  /* Default language */
+
+  window.setLanguage('en');
+
+})();
+
+console.info(
+  'LoLN V.012 — Details & Languages'
+);
+
+</script>
+<!-- End of V.012 -->
 </html>
