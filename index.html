@@ -2774,4 +2774,110 @@ console.info(
 </style>
 
 <!-- End of V.015 -->
+
+<!-- LoLN V.016 — Back to Simplicity -->
+
+<style>
+
+/* Restore the original V.013 bubble */
+
+.speech,
+.speech.message-gray,
+.speech.message-blue {
+
+  --bubble-color: #FFF9E8;
+  --bubble-text: #40271C;
+
+  background: #FFF9E8;
+  color: #40271C;
+
+  font-family: Helvetica, Arial, sans-serif;
+
+  font-size: 7.5px;
+  font-weight: 400;
+  font-style: normal;
+
+  letter-spacing: 0;
+  line-height: 1.45;
+
+  padding: 7px 9px;
+
+  border-radius: 11px;
+
+  border: 0;
+
+  box-shadow:
+    0 1.5px 3px rgba(64,39,28,.10);
+
+  overflow: visible;
+
+}
+
+/* Remove V.014 and V.015 tails */
+
+.speech::after {
+  display: none !important;
+  background-image: none !important;
+}
+
+/* Restore the V.013 curved tail */
+
+.speech::before {
+
+  content: "";
+
+  display: block;
+
+  position: absolute;
+
+  bottom: -3px;
+
+  width: 10px;
+  height: 12px;
+
+  background: #FFF9E8;
+
+  pointer-events: none;
+
+  transform: none;
+
+}
+
+/* Left bubble */
+
+.speech.bubble-left::before {
+
+  left: auto;
+  right: -3px;
+
+  border-radius: 0 0 2px 10px;
+
+  clip-path: polygon(
+    0 0, 65% 0, 65% 45%,
+    75% 70%, 100% 100%, 45% 95%,
+    15% 70%, 0 40%
+  );
+
+}
+
+/* Right bubble */
+
+.speech.bubble-right::before {
+
+  left: -3px;
+  right: auto;
+
+  border-radius: 0 0 10px 2px;
+
+  clip-path: polygon(
+    100% 0, 35% 0, 35% 45%,
+    25% 70%, 0 100%, 55% 95%,
+    85% 70%, 100% 40%
+  );
+
+}
+
+</style>
+
+<!-- End of V.016 -->
 </html>
