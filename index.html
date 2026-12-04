@@ -10,12 +10,18 @@
 
 <style>
 
-/* LoLN V.004 — Less Interface, More Illustration */
+/* ==================================
+   LoLN V.005 — Back to Basics
+   The Little Room of LoLN
+   ================================== */
 
 :root {
   --ink: #40271c;
   --paper: #fff9e8;
-  --pink: #efb2c6;
+  --yellow: #ffe34f;
+  --blue: #a8cddc;
+  --pink: #f5bfcf;
+  --green: #c6cf8e;
 }
 
 * {
@@ -48,7 +54,9 @@ a:focus-visible {
   display: none !important;
 }
 
-/* Main layout */
+/* ==================================
+   Main layout
+   ================================== */
 
 .room {
   position: relative;
@@ -62,7 +70,9 @@ a:focus-visible {
   justify-content: center;
 }
 
-/* Welcome note */
+/* ==================================
+   Welcome note
+   ================================== */
 
 .welcome {
   position: relative;
@@ -99,6 +109,7 @@ a:focus-visible {
 }
 
 .eyebrow {
+  font-family: Helvetica, Arial, sans-serif;
   font-size: 9px;
   letter-spacing: 1.5px;
   font-weight: 400;
@@ -150,15 +161,19 @@ a:focus-visible {
     drop-shadow(0 -.4px #40271c);
 }
 
+/* Clean typography — back to V.001 */
+
 .tagline {
-  font-family: Georgia, serif;
-  font-style: italic;
+  font-family: Helvetica, Arial, sans-serif;
+  font-style: normal;
+  font-weight: 700;
   font-size: 14px;
   line-height: 1.4;
   margin: 6px 0 14px;
 }
 
 .intro {
+  font-family: Helvetica, Arial, sans-serif;
   font-size: 13px;
   line-height: 1.7;
   font-weight: 400;
@@ -166,7 +181,9 @@ a:focus-visible {
 }
 
 .belief {
+  font-family: Helvetica, Arial, sans-serif;
   font-size: 12px;
+  font-weight: 400;
   line-height: 1.6;
   margin: 10px 0 5px;
 }
@@ -174,12 +191,16 @@ a:focus-visible {
 .slogan {
   font-family: Georgia, serif;
   font-style: italic;
+  font-weight: 400;
   font-size: 20px;
   line-height: 1.3;
   margin: 0;
 }
 
-/* Bear — independent foreground layer */
+/* ==================================
+   The little bear
+   Preserve V.004 foreground layer
+   ================================== */
 
 .bear-area {
   position: relative;
@@ -219,6 +240,7 @@ a:focus-visible {
 }
 
 @keyframes breathe {
+
   0%, 100% {
     transform:
       translate(-50%, -50%)
@@ -230,6 +252,7 @@ a:focus-visible {
       translate(-50%, -51%)
       rotate(1.5deg);
   }
+
 }
 
 .bear-button.bounce img {
@@ -237,6 +260,7 @@ a:focus-visible {
 }
 
 @keyframes bounce {
+
   0%, 100% {
     transform: translate(-50%, -50%);
   }
@@ -253,7 +277,10 @@ a:focus-visible {
       translate(-50%, -50%)
       rotate(3deg);
   }
+
 }
+
+/* Bear's little thoughts */
 
 .speech {
   position: absolute;
@@ -274,7 +301,10 @@ a:focus-visible {
   pointer-events: none;
 }
 
-/* Small paper navigation cards */
+/* ==================================
+   Small colorful navigation cards
+   V.004 layout + V.001 colors
+   ================================== */
 
 .menu {
   position: relative;
@@ -308,18 +338,22 @@ a:focus-visible {
 }
 
 .menu button:nth-child(1) {
+  background: var(--yellow);
   transform: rotate(-3deg);
 }
 
 .menu button:nth-child(2) {
+  background: var(--blue);
   transform: rotate(2deg);
 }
 
 .menu button:nth-child(3) {
+  background: var(--pink);
   transform: rotate(1.5deg);
 }
 
 .menu button:nth-child(4) {
+  background: var(--green);
   transform: rotate(-2deg);
 }
 
@@ -332,7 +366,7 @@ a:focus-visible {
   transform: scale(.96);
 }
 
-/* Original icons */
+/* Original hand-drawn icons */
 
 .menu img {
   display: block;
@@ -347,7 +381,7 @@ a:focus-visible {
     drop-shadow(0 -.25px #40271c);
 }
 
-/* Small uppercase navigation labels */
+/* Small uppercase labels */
 
 .menu span {
   font-family: Helvetica, Arial, sans-serif;
@@ -365,7 +399,9 @@ a:focus-visible {
   letter-spacing: .65px;
 }
 
-/* Footer */
+/* ==================================
+   Footer
+   ================================== */
 
 footer {
   align-self: center;
@@ -382,7 +418,9 @@ footer {
   transform: rotate(-1deg);
 }
 
-/* Popup windows */
+/* ==================================
+   Little popup windows
+   ================================== */
 
 dialog {
   width: min(91vw, 550px);
@@ -402,14 +440,17 @@ dialog[open] {
 }
 
 @keyframes appear {
+
   from {
     opacity: 0;
     transform: translateY(12px) scale(.97);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
+
 }
 
 dialog::backdrop {
@@ -469,7 +510,9 @@ dialog p {
   border-radius: 2px;
 }
 
-/* Product collection */
+/* ==================================
+   Product collection
+   ================================== */
 
 .goods {
   display: grid;
@@ -512,7 +555,9 @@ dialog p {
   justify-content: center;
 }
 
-/* Links and notes */
+/* ==================================
+   Links and notes
+   ================================== */
 
 .link {
   display: block;
@@ -542,16 +587,21 @@ dialog p {
   line-height: 1.6;
 }
 
-/* Responsive layout */
+/* ==================================
+   Responsive layout
+   ================================== */
 
 @media (min-width: 700px) {
+
   .room {
     padding-top: 35px;
     padding-bottom: 25px;
   }
+
 }
 
 @media (max-width: 375px) {
+
   .room {
     padding-left: 21px;
     padding-right: 21px;
@@ -570,9 +620,11 @@ dialog p {
     font-size: 8.5px;
     letter-spacing: .7px;
   }
+
 }
 
 @media (max-height: 720px) {
+
   .room {
     padding-top: 22px;
     padding-bottom: 15px;
@@ -598,13 +650,16 @@ dialog p {
   footer {
     margin-top: 14px;
   }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *, *::before, *::after {
     animation: none !important;
     transition: none !important;
   }
+
 }
 
 </style>
@@ -614,7 +669,7 @@ dialog p {
 
 <main class="room">
 
-  <!-- Welcome note -->
+  <!-- Welcome to LoLN -->
 
   <section class="welcome">
 
@@ -644,8 +699,10 @@ dialog p {
     </div>
 
     <h1 class="brand-title">
+
       <img src="hey-loln.png"
            alt="Hey, LoLN!">
+
     </h1>
 
     <p class="tagline">
@@ -748,12 +805,14 @@ dialog p {
 
   <footer>
     © 2026 LoLN. All rights reserved.<br>
-    The Little Room of LoLN · V.004
+    The Little Room of LoLN · V.005
   </footer>
 
 </main>
 
-<!-- 01 / Everyday Goods -->
+<!-- ==================================
+     01 / Everyday Goods
+     ================================== -->
 
 <dialog id="goods"
         aria-labelledby="goods-title">
@@ -808,7 +867,9 @@ dialog p {
 
       <strong>Apparel</strong>
 
-      <small>Product concept · In development</small>
+      <small>
+        Product concept · In development
+      </small>
 
     </div>
 
@@ -816,7 +877,9 @@ dialog p {
 
       <strong>Tote Bags</strong>
 
-      <small>Product concept · In development</small>
+      <small>
+        Product concept · In development
+      </small>
 
     </div>
 
@@ -824,13 +887,17 @@ dialog p {
 
       <strong>Planner Kits</strong>
 
-      <small>Product concept · In development</small>
+      <small>
+        Product concept · In development
+      </small>
 
     </div>
 
   </div>
 
-  <p><em>More little things are growing...</em></p>
+  <p>
+    <em>More little things are growing...</em>
+  </p>
 
   <a class="link"
      href="mailto:heyloln@hotmail.com?subject=LoLN%20Partnership%20Inquiry">
@@ -841,7 +908,9 @@ dialog p {
 
 </dialog>
 
-<!-- 02 / Illustration Archive -->
+<!-- ==================================
+     02 / Illustration Archive
+     ================================== -->
 
 <dialog id="archive"
         aria-labelledby="archive-title">
@@ -884,11 +953,15 @@ dialog p {
        alt="Monkey illustration and sticker designs"
        loading="lazy">
 
-  <p><em>To be continued...</em></p>
+  <p>
+    <em>To be continued...</em>
+  </p>
 
 </dialog>
 
-<!-- 03 / Little Letters -->
+<!-- ==================================
+     03 / Little Letters
+     ================================== -->
 
 <dialog id="letters"
         aria-labelledby="letters-title">
@@ -923,9 +996,13 @@ dialog p {
   </p>
 
   <div class="note">
+
     Our little mailbox is coming soon.
+
     <br><br>
+
     In the meantime, follow us on Instagram!
+
   </div>
 
   <a class="link"
@@ -937,7 +1014,9 @@ dialog p {
 
 </dialog>
 
-<!-- 04 / Let's Connect -->
+<!-- ==================================
+     04 / Let's Connect
+     ================================== -->
 
 <dialog id="connect"
         aria-labelledby="connect-title">
@@ -1004,13 +1083,17 @@ dialog p {
      aria-live="polite">
   </p>
 
-  <p><em>We'd love to hear from you!</em></p>
+  <p>
+    <em>We'd love to hear from you!</em>
+  </p>
 
 </dialog>
 
 <script>
 
-/* Language switch */
+/* ==================================
+   Language switch
+   ================================== */
 
 let currentLanguage = 'en';
 
@@ -1046,16 +1129,22 @@ function setLanguage(lang) {
 
 }
 
-/* Popup windows */
+/* ==================================
+   Popup windows
+   ================================== */
 
 function openRoom(id) {
 
   const dialog = document.getElementById(id);
 
   if (!dialog.open) {
+
     dialog.showModal();
+
     dialog.scrollTop = 0;
+
     document.body.classList.add('modal-open');
+
   }
 
 }
@@ -1083,7 +1172,9 @@ document.querySelectorAll('dialog').forEach(dialog => {
         event.clientY < rect.top ||
         event.clientY > rect.bottom
       ) {
+
         dialog.close();
+
       }
 
     }
@@ -1092,11 +1183,14 @@ document.querySelectorAll('dialog').forEach(dialog => {
 
 });
 
-/* Talk to the little bear */
+/* ==================================
+   Talk to the little bear
+   ================================== */
 
 const bearQuotes = {
 
   en: [
+
     'Have you read anything today?',
     'Little things add up.',
     'Stay curious!',
@@ -1105,14 +1199,17 @@ const bearQuotes = {
     'Patterns accumulate.',
     'A little progress is still progress.',
     'Less scrolling, more reading!'
+
   ],
 
   ko: [
+
     '오늘 책 읽었어요?',
     '작은 것들이 모여요.',
     '호기심을 잃지 마세요!',
     '한 페이지씩 천천히.',
     '잠깐 쉬어 가세요.'
+
   ]
 
 };
@@ -1159,7 +1256,9 @@ function talkToBear() {
 
 }
 
-/* Copy Rednote account ID */
+/* ==================================
+   Copy Rednote account ID
+   ================================== */
 
 async function copyRednote() {
 
