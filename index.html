@@ -2501,4 +2501,174 @@ console.info(
 </script>
 
 <!-- End of V.013 -->
+
+<!-- =====================================
+     LoLN V.014
+     A Little Message
+     ===================================== -->
+
+<style>
+
+/* Native iMessage-inspired bubbles */
+
+.speech {
+  --bubble-color: #E5E5EA;
+  --bubble-text: #1C1C1E;
+
+  background: var(--bubble-color);
+  color: var(--bubble-text);
+
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+
+  font-size: 7.5px;
+  font-weight: 400;
+  font-style: normal;
+
+  line-height: 1.4;
+
+  padding: 6px 9px;
+
+  border-radius: 13px;
+
+  border: none;
+  box-shadow: none;
+
+  transform: none;
+}
+
+/* Gray message */
+
+.speech.message-gray {
+  --bubble-color: #E5E5EA;
+  --bubble-text: #1C1C1E;
+}
+
+/* Blue message */
+
+.speech.message-blue {
+  --bubble-color: #007AFF;
+  --bubble-text: #FFFFFF;
+}
+
+/* Preserve the approved positions */
+
+.speech.bubble-left {
+  left: 40px;
+  right: auto;
+}
+
+.speech.bubble-right {
+  right: 40px;
+  left: auto;
+}
+
+/* Remove the previous bubble tails */
+
+.speech::before {
+  display: none;
+}
+
+/* Soft curved iMessage tail */
+
+.speech::after {
+  content: "";
+
+  display: block;
+  position: absolute;
+
+  bottom: -3px;
+
+  width: 10px;
+  height: 9px;
+
+  background: var(--bubble-color);
+
+  clip-path: none;
+
+  pointer-events: none;
+}
+
+/* Tail pointing toward the bear */
+
+.speech.bubble-right::after {
+  left: -3px;
+  right: auto;
+
+  border-bottom-right-radius: 10px;
+  border-bottom-left-radius: 1px;
+
+  transform: skewX(-24deg);
+}
+
+.speech.bubble-left::after {
+  right: -3px;
+  left: auto;
+
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 1px;
+
+  transform: skewX(24deg);
+}
+
+</style>
+
+<script>
+
+(function () {
+
+  const previousTalkToBear =
+    window.talkToBear;
+
+  const speech =
+    document.getElementById('speech');
+
+  if (
+    typeof previousTalkToBear
+      !== 'function' ||
+    !speech
+  ) {
+    return;
+  }
+
+  window.talkToBear = function () {
+
+    /* Random iMessage color */
+
+    const isBlue =
+      Math.random() < 0.5;
+
+    speech.classList.remove(
+      'message-blue',
+      'message-gray'
+    );
+
+    speech.classList.add(
+
+      isBlue
+        ? 'message-blue'
+        : 'message-gray'
+
+    );
+
+    /* Preserve existing interactions */
+
+    previousTalkToBear();
+
+  };
+
+})();
+
+console.info(
+  'LoLN V.014 — A Little Message'
+);
+
+</script>
+
+<!-- End of V.014 -->
 </html>
