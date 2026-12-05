@@ -2939,4 +2939,56 @@ img[src$="icon-coffee.png"] {
 </style>
 
 <!-- End of V.017 -->
+
+<!-- LoLN V.018 — Rendering Fix -->
+
+<svg width="0" height="0"
+     aria-hidden="true"
+     style="position:absolute;pointer-events:none;">
+  <defs>
+    <filter id="loln-icon-bold"
+            x="-10%" y="-10%"
+            width="120%" height="120%"
+            color-interpolation-filters="sRGB">
+      <feMorphology
+        in="SourceGraphic"
+        operator="dilate"
+        radius="0.65"/>
+    </filter>
+  </defs>
+</svg>
+
+<style>
+
+/* Consistent handwritten icon weight */
+
+img[src$="icon-bag.png"],
+img[src$="icon-book.png"],
+img[src$="icon-letter.png"],
+img[src$="icon-coffee.png"] {
+  -webkit-filter: url(#loln-icon-bold) !important;
+  filter: url(#loln-icon-bold) !important;
+}
+
+/* Remove persistent touch focus rings */
+
+@media (hover: none) and (pointer: coarse) {
+
+  button:focus,
+  button:focus-visible,
+  a:focus,
+  a:focus-visible,
+  [role="button"]:focus,
+  [role="button"]:focus-visible {
+    outline: none !important;
+    outline-offset: 0 !important;
+    box-shadow: none !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+}
+
+</style>
+
+<!-- End of V.018 -->
 </html>
