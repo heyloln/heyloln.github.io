@@ -3726,4 +3726,489 @@ img[src$="icon-coffee.png"] {
 </script>
 
 <!-- End of V.021 -->
+
+<!-- LoLN V.022 — Letters & Connections -->
+
+<style>
+
+#letters .letter-card {
+  margin: 24px 0 18px;
+  padding: 22px;
+  background: #f3ead7;
+  border: 1px solid #40271c12;
+  border-radius: 2px;
+}
+
+#letters .letter-number {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  opacity: .7;
+}
+
+#letters .letter-title {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: normal;
+  font-style: italic;
+  line-height: 1.3;
+  margin: 14px 0;
+}
+
+#letters .letter-body {
+  font-size: 14px;
+  line-height: 1.85;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+#letters .letter-date {
+  margin-top: 22px;
+  font-size: 10px;
+  letter-spacing: .7px;
+  opacity: .65;
+}
+
+#letters .letter-ending {
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+
+#letters .letter-more {
+  font-size: 12px;
+  font-style: italic;
+  opacity: .7;
+}
+
+#connect .connect-list {
+  display: grid;
+  gap: 10px;
+  margin: 24px 0;
+}
+
+#connect .connect-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  background: #f3ead7;
+  color: var(--ink);
+  text-decoration: none;
+  border: 1px solid #40271c12;
+  border-radius: 2px;
+}
+
+#connect .connect-name {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: normal;
+  margin-bottom: 5px;
+}
+
+#connect .connect-account {
+  display: block;
+  font-size: 12px;
+  opacity: .75;
+  overflow-wrap: anywhere;
+}
+
+#connect .connect-arrow {
+  flex-shrink: 0;
+  font-size: 17px;
+}
+
+#connect .connect-heading {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: 18px;
+  margin-top: 26px;
+}
+
+#connect .connect-description {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+#connect .connect-ending {
+  margin-top: 24px;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 16px;
+}
+
+@media (hover: hover) {
+
+  #connect .connect-item:hover {
+    background: #eae0cb;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  #letters .letter-card {
+    padding: 17px;
+  }
+
+  #letters .letter-title {
+    font-size: 21px;
+  }
+
+  #connect .connect-item {
+    padding: 14px;
+  }
+
+}
+
+</style>
+
+<script>
+
+(() => {
+
+  const letters = document.getElementById('letters');
+  const connect = document.getElementById('connect');
+
+  if (!letters || !connect) return;
+  if (document.getElementById('loln-journal')) return;
+
+  function replaceContent(dialog, titleId, html) {
+
+    const title = dialog.querySelector('#' + titleId);
+
+    if (!title) return;
+
+    while (title.nextSibling) {
+      title.nextSibling.remove();
+    }
+
+    title.insertAdjacentHTML('afterend', html);
+
+  }
+
+  letters.querySelector('.eyebrow').textContent =
+    '03 / JOURNAL';
+
+  letters.querySelector('h2').textContent =
+    'Little Letters';
+
+  replaceContent(letters, 'letters-title', `
+
+    <section id="loln-journal">
+
+      <p data-letter="intro"></p>
+
+      <article class="letter-card">
+
+        <div class="letter-number">
+          LETTER 001
+        </div>
+
+        <h3 class="letter-title"
+            data-letter="title"></h3>
+
+        <div class="letter-body">
+
+          <p data-letter="body1"></p>
+          <p data-letter="body2"></p>
+          <p data-letter="body3"></p>
+
+          <p class="letter-ending">
+            Patterns accumulate.
+          </p>
+
+        </div>
+
+        <div class="letter-date">
+          DECEMBER 2026 · LoLN
+        </div>
+
+      </article>
+
+      <p class="letter-more"
+         data-letter="more"></p>
+
+    </section>
+
+  `);
+
+  connect.querySelector('.eyebrow').textContent =
+    '04 / CONNECTION';
+
+  replaceContent(connect, 'connect-title', `
+
+    <section id="loln-connections">
+
+      <p data-connect="intro"></p>
+
+      <div class="connect-list">
+
+        <a class="connect-item"
+           href="https://www.instagram.com/heylolnbear/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          <div>
+            <span class="connect-name">Instagram</span>
+            <span class="connect-account">
+              @heylolnbear
+            </span>
+          </div>
+
+          <span class="connect-arrow">↗</span>
+
+        </a>
+
+        <a class="connect-item"
+           href="https://xhslink.cn/o/7FnkeINoK1T"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          <div>
+            <span class="connect-name">
+              RED / 小红书
+            </span>
+
+            <span class="connect-account">
+              @cheshwagandha
+            </span>
+          </div>
+
+          <span class="connect-arrow">↗</span>
+
+        </a>
+
+      </div>
+
+      <h3 class="connect-heading"
+          data-connect="heading"></h3>
+
+      <p class="connect-description"
+         data-connect="description"></p>
+
+      <a class="connect-item"
+         href="mailto:heyloln@hotmail.com?subject=Hello%20LoLN">
+
+        <div>
+          <span class="connect-name">Email</span>
+
+          <span class="connect-account">
+            heyloln@hotmail.com
+          </span>
+        </div>
+
+        <span class="connect-arrow">↗</span>
+
+      </a>
+
+      <p class="connect-ending"
+         data-connect="ending"></p>
+
+    </section>
+
+  `);
+
+  const content = {
+
+    en: {
+
+      letter: {
+
+        intro:
+          "Little things worth sharing.",
+
+        title:
+          "A Little Room of Our Own.",
+
+        body1:
+          "Every little thing starts somewhere. This is where ours begin.",
+
+        body2:
+          "LoLN is a little room for drawings, everyday objects, thoughts and creative experiments.",
+
+        body3:
+          "We are curious about the little things that make up our days, and what they might become when they accumulate.",
+
+        more:
+          "More little letters to come..."
+
+      },
+
+      connect: {
+
+        intro:
+          "There's always room for a little hello.",
+
+        heading:
+          "Product & Partnership Inquiries",
+
+        description:
+          "Open to retail partnerships, creative collaborations, product inquiries and exhibitions.",
+
+        ending:
+          "Good things grow through little connections."
+
+      }
+
+    },
+
+    ko: {
+
+      letter: {
+
+        intro:
+          "함께 나누고 싶은 작은 이야기들.",
+
+        title:
+          "우리만의 작은 방.",
+
+        body1:
+          "모든 작은 것에는 시작이 있습니다. 우리의 이야기는 여기에서 시작됩니다.",
+
+        body2:
+          "LoLN은 그림과 일상의 소품, 생각과 작은 창작 실험을 위한 공간입니다.",
+
+        body3:
+          "일상을 이루는 작은 것들이 하나씩 쌓여 어떤 모습이 될지 궁금합니다.",
+
+        more:
+          "작은 이야기들은 계속됩니다..."
+
+      },
+
+      connect: {
+
+        intro:
+          "작은 인사는 언제나 환영이에요.",
+
+        heading:
+          "제품 및 협업 문의",
+
+        description:
+          "입점, 유통, 제품, 디자인 협업 및 전시 관련 문의를 환영합니다.",
+
+        ending:
+          "작은 인연에서 좋은 것들이 자라납니다."
+
+      }
+
+    },
+
+    zh: {
+
+      letter: {
+
+        intro:
+          "值得分享的小小事物。",
+
+        title:
+          "属于我们的小房间。",
+
+        body1:
+          "每一件小事都有自己的起点，而我们的故事从这里开始。",
+
+        body2:
+          "LoLN 是一个容纳插画、日常物件、思考与小小创作实验的房间。",
+
+        body3:
+          "我们好奇那些构成日常的微小事物，也好奇它们不断累积之后，会变成什么样子。",
+
+        more:
+          "更多小小的来信，未完待续……"
+
+      },
+
+      connect: {
+
+        intro:
+          "随时欢迎来打个小小的招呼。",
+
+        heading:
+          "产品及品牌合作咨询",
+
+        description:
+          "欢迎零售入驻、渠道合作、产品咨询、创意合作及展览相关联系。",
+
+        ending:
+          "美好的事物，从小小的联结开始。"
+
+      }
+
+    }
+
+  };
+
+  function updateLittleRooms() {
+
+    let lang = 'en';
+
+    if (
+      document.getElementById('btn-ko')
+        ?.classList.contains('active')
+    ) {
+
+      lang = 'ko';
+
+    } else if (
+      document.getElementById('btn-zh')
+        ?.classList.contains('active') ||
+      document.getElementById('btn-cn')
+        ?.classList.contains('active')
+    ) {
+
+      lang = 'zh';
+
+    }
+
+    const copy = content[lang];
+
+    document.querySelectorAll('[data-letter]')
+      .forEach(element => {
+
+        element.textContent =
+          copy.letter[element.dataset.letter];
+
+      });
+
+    document.querySelectorAll('[data-connect]')
+      .forEach(element => {
+
+        element.textContent =
+          copy.connect[element.dataset.connect];
+
+      });
+
+    document.getElementById('loln-journal').lang = lang;
+    document.getElementById('loln-connections').lang = lang;
+
+  }
+
+  const languageMenu =
+    document.querySelector('.languages');
+
+  if (languageMenu) {
+
+    new MutationObserver(updateLittleRooms)
+      .observe(languageMenu, {
+
+        attributes: true,
+        attributeFilter: ['class', 'aria-pressed'],
+        subtree: true
+
+      });
+
+  }
+
+  updateLittleRooms();
+
+  console.info(
+    'LoLN V.022 — Letters & Connections'
+  );
+
+})();
+
+</script>
+
+<!-- End of V.022 -->
 </html>
