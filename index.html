@@ -3446,4 +3446,284 @@ img[src$="icon-coffee.png"] {
 </style>
 
 <!-- End of V.020 -->
+
+<!-- LoLN V.021 — 2027 Calendar Collection -->
+
+<style>
+
+#goods .calendar-grid {
+  margin-top: 0;
+}
+
+#calendar-preview {
+  width: min(90vw, 800px);
+  max-height: 90dvh;
+  padding: 20px;
+  background: #40271c;
+  color: #fff9e8;
+  text-align: center;
+}
+
+#calendar-preview .calendar-close {
+  display: block;
+  margin: 0 0 12px auto;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff18;
+  color: #fff9e8;
+  font-size: 25px;
+}
+
+#calendar-preview img {
+  display: block;
+  width: 100%;
+  max-height: 65dvh;
+  object-fit: contain;
+}
+
+#calendar-preview .calendar-name {
+  font-family: Georgia, serif;
+  font-size: 16px;
+  margin: 15px 0;
+}
+
+.calendar-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+}
+
+.calendar-controls button {
+  border: 0;
+  background: transparent;
+  color: #fff9e8;
+  font-size: 22px;
+  padding: 8px 12px;
+}
+
+.calendar-counter {
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+</style>
+
+<script>
+
+(() => {
+
+  const panel = document.getElementById('goods');
+  const grid = panel.querySelector('.goods');
+
+  if (panel.querySelector('.calendar-grid')) return;
+
+  const calendars = [
+    {
+      name: 'Apple Days 2027',
+      images: [
+        'apple-days.jpg',
+        'apple-days-detail.jpg'
+      ]
+    },
+    {
+      name: 'Ocean Days 2027',
+      images: [
+        'ocean-days.jpg',
+        'ocean-days-detail.jpg'
+      ]
+    }
+  ];
+
+  const calendarGrid = document.createElement('div');
+
+  calendarGrid.className = 'goods calendar-grid';
+
+  grid.after(calendarGrid);
+
+  const preview = document.createElement('dialog');
+
+  preview.id = 'calendar-preview';
+  preview.setAttribute(
+    'aria-labelledby', 'calendar-preview-name'
+  );
+
+  preview.innerHTML = `
+    <button class="calendar-close"
+            aria-label="Close">×</button>
+
+    <img alt="">
+
+    <div class="calendar-name"
+         id="calendar-preview-name"></div>
+
+    <div class="calendar-controls">
+      <button class="calendar-prev"
+              aria-label="Previous image">‹</button>
+
+      <span class="calendar-counter">1 / 2</span>
+
+      <button class="calendar-next"
+              aria-label="Next image">›</button>
+    </div>
+  `;
+
+  document.body.appendChild(preview);
+
+  let activeCalendar = null;
+  let activeImage = 0;
+
+  function renderImage() {
+
+    const image = preview.querySelector('img');
+
+    image.src = activeCalendar.images[activeImage];
+    image.alt = activeCalendar.name;
+
+    preview.querySelector('.calendar-name')
+      .textContent = activeCalendar.name;
+
+    preview.querySelector('.calendar-counter')
+      .textContent =
+        (activeImage + 1) + ' / ' +
+        activeCalendar.images.length;
+
+  }
+
+  function showCalendar(calendar) {
+
+    activeCalendar = calendar;
+    activeImage = 0;
+
+    renderImage();
+
+    preview.showModal();
+
+  }
+
+  function changeImage(direction) {
+
+    const count = activeCalendar.images.length;
+
+    activeImage =
+      (activeImage + direction + count) % count;
+
+    renderImage();
+
+  }
+
+  preview.querySelector('.calendar-close')
+    .addEventListener('click', () => preview.close());
+
+  preview.querySelector('.calendar-prev')
+    .addEventListener('click', () => changeImage(-1));
+
+  preview.querySelector('.calendar-next')
+    .addEventListener('click', () => changeImage(1));
+
+  preview.addEventListener('click', event => {
+    if (event.target === preview) preview.close();
+  });
+
+  preview.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') changeImage(-1);
+    if (event.key === 'ArrowRight') changeImage(1);
+  });
+
+  calendars.forEach(calendar => {
+
+    const item = document.createElement('div');
+
+    item.className = 'product';
+
+    const button = document.createElement('button');
+
+    button.type = 'button';
+    button.className = 'product-photo';
+
+    button.setAttribute(
+      'aria-label', 'View ' + calendar.name
+    );
+
+    const image = document.createElement('img');
+
+    image.src = calendar.images[0];
+    image.alt = calendar.name;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+
+    button.appendChild(image);
+
+    button.addEventListener('click', () => {
+      showCalendar(calendar);
+    });
+
+    const name = document.createElement('strong');
+
+    name.textContent = calendar.name;
+
+    const category = document.createElement('small');
+
+    category.className = 'calendar-category';
+    category.textContent = 'Desk Calendar';
+
+    item.append(button, name, category);
+
+    calendarGrid.appendChild(item);
+
+  });
+
+  function updateCalendarLanguage() {
+
+    let category = 'Desk Calendar';
+
+    if (document.getElementById('btn-ko')
+        ?.classList.contains('active')) {
+
+      category = '탁상 달력';
+
+    } else if (
+      document.getElementById('btn-zh')
+        ?.classList.contains('active') ||
+      document.getElementById('btn-cn')
+        ?.classList.contains('active')
+    ) {
+
+      category = '台历';
+
+    }
+
+    calendarGrid
+      .querySelectorAll('.calendar-category')
+      .forEach(item => {
+        item.textContent = category;
+      });
+
+  }
+
+  const languages =
+    document.querySelector('.languages');
+
+  if (languages) {
+
+    new MutationObserver(updateCalendarLanguage)
+      .observe(languages, {
+        attributes: true,
+        attributeFilter: ['class', 'aria-pressed'],
+        subtree: true
+      });
+
+  }
+
+  updateCalendarLanguage();
+
+  console.info('LoLN V.021 — 2027 Calendar Collection');
+
+})();
+
+</script>
+
+<!-- End of V.021 -->
 </html>
