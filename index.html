@@ -4378,4 +4378,63 @@ img[src$="icon-coffee.png"] {
 </script>
 
 <!-- End of V.023 -->
+
+<!-- LoLN V.024 — Social Links -->
+
+<script>
+(() => {
+
+  const connect = document.getElementById('connect');
+
+  if (!connect) return;
+
+  const items = connect.querySelectorAll(
+    'a, button'
+  );
+
+  items.forEach(item => {
+
+    const text = item.textContent.toLowerCase();
+
+    if (
+      text.includes('小红书') ||
+      text.includes('rednote') ||
+      text.includes('red /')
+    ) {
+
+      const link = document.createElement('a');
+
+      link.className = item.className;
+
+      link.href =
+        'https://xhslink.cn/o/6fAdGPQ21Pv';
+
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+
+      link.innerHTML = `
+        <div>
+          <span class="connect-name">
+            RED / 小红书
+          </span>
+          <span class="connect-account">
+            @heylolnbear
+          </span>
+        </div>
+
+        <span class="connect-arrow">↗</span>
+      `;
+
+      item.replaceWith(link);
+
+    }
+
+  });
+
+  console.info('LoLN V.024 — Social Links');
+
+})();
+</script>
+
+<!-- End of V.024 -->
 </html>
