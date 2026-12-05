@@ -4211,4 +4211,171 @@ img[src$="icon-coffee.png"] {
 </script>
 
 <!-- End of V.022 -->
+
+<!-- LoLN V.023 — Final Brand Review -->
+
+<script>
+
+(() => {
+
+  const account = 'heylolnbear';
+
+  const instagramURL =
+    'https://www.instagram.com/heylolnbear/';
+
+  /* Update all Instagram links */
+
+  document.querySelectorAll(
+    'a[href*="instagram.com"]'
+  ).forEach(link => {
+
+    link.href = instagramURL;
+
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+
+  });
+
+  /* Remove outdated account names */
+
+  const walker = document.createTreeWalker(
+    document.body,
+    NodeFilter.SHOW_TEXT
+  );
+
+  let node;
+
+  while (node = walker.nextNode()) {
+
+    if (
+      node.parentElement.closest(
+        'script, style, svg'
+      )
+    ) continue;
+
+    node.nodeValue = node.nodeValue
+      .replace(/heyyyloln/g, account)
+      .replace(/cheshwagandha/g, account);
+
+  }
+
+  /* Update Rednote connection */
+
+  const connect =
+    document.getElementById('connect');
+
+  if (connect) {
+
+    const oldRednote = connect.querySelector(
+      'a[href*="xhslink"], ' +
+      'a[href*="xiaohongshu"], ' +
+      'button[onclick*="copyRednote"]'
+    );
+
+    if (oldRednote) {
+
+      const button =
+        document.createElement('button');
+
+      button.type = 'button';
+      button.className = oldRednote.className;
+
+      button.style.width = '100%';
+      button.style.textAlign = 'left';
+      button.style.color = 'var(--ink)';
+      button.style.cursor = 'pointer';
+
+      button.innerHTML = `
+
+        <div>
+          <span class="connect-name">
+            RED / 小红书
+          </span>
+          <span class="connect-account">
+            @heylolnbear · Copy ID
+          </span>
+        </div>
+
+        <span class="connect-arrow">↗</span>
+
+      `;
+
+      button.addEventListener(
+        'click', async () => {
+
+          const label = button.querySelector(
+            '.connect-account'
+          );
+
+          const ko =
+            document.getElementById('btn-ko')
+            ?.classList.contains('active');
+
+          const zh =
+            document.getElementById('btn-zh')
+            ?.classList.contains('active') ||
+            document.getElementById('btn-cn')
+            ?.classList.contains('active');
+
+          try {
+
+            await navigator.clipboard.writeText(
+              account
+            );
+
+            label.textContent = ko
+              ? '아이디가 복사되었습니다!'
+              : zh
+                ? '小红书号已复制！'
+                : 'ID copied!';
+
+          } catch {
+
+            label.textContent = ko
+              ? 'heylolnbear 검색'
+              : zh
+                ? '请搜索 heylolnbear'
+                : 'Search for heylolnbear';
+
+          }
+
+          setTimeout(() => {
+
+            label.textContent =
+              '@heylolnbear · Copy ID';
+
+          }, 2500);
+
+        }
+      );
+
+      oldRednote.replaceWith(button);
+
+    }
+
+  }
+
+  /* Unified timeless copyright */
+
+  const footer =
+    document.querySelector('.room footer');
+
+  if (footer) {
+
+    footer.innerHTML = `
+      © LoLN. All rights reserved.<br>
+      The Little Room of LoLN
+    `;
+
+  }
+
+  console.info(
+    'LoLN V.023 — Final Brand Review'
+  );
+
+})();
+
+</script>
+
+<!-- End of V.023 -->
 </html>
