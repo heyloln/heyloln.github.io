@@ -2991,4 +2991,402 @@ img[src$="icon-coffee.png"] {
 </style>
 
 <!-- End of V.018 -->
+
+<!-- LoLN V.019 — The Little Goods Collection -->
+
+<style>
+
+#goods {
+  width: min(92vw, 760px);
+  max-height: 86dvh;
+}
+
+#goods .goods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 16px;
+  margin: 24px 0;
+}
+
+#goods .product {
+  background: transparent;
+  padding: 0;
+  min-width: 0;
+}
+
+#goods .product-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  margin: 0 0 10px;
+  border: 0;
+  border-radius: 2px;
+  background: #f3ead8;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+#goods .product-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  margin: 0;
+  transition: transform .3s ease;
+}
+
+@media (hover: hover) {
+  #goods .product-photo:hover img {
+    transform: scale(1.035);
+  }
+}
+
+#goods .product strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+#goods .product small {
+  display: block;
+  margin-top: 5px;
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: .5px;
+  color: #806c5c;
+  text-transform: uppercase;
+}
+
+#goods .product-status {
+  display: block;
+  font-size: 10px;
+  margin-top: 4px;
+  color: #806c5c;
+}
+
+#goods .collection-note {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 26px 0 15px;
+}
+
+#goods .collection-number {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+#goods-preview {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 18px;
+  background: rgba(40, 25, 18, .95);
+  color: #fff9e8;
+}
+
+#goods-preview[hidden] {
+  display: none !important;
+}
+
+#goods-preview img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 72dvh;
+  object-fit: contain;
+}
+
+#goods-preview .preview-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff9e820;
+  color: #fff9e8;
+  font-size: 25px;
+}
+
+#goods-preview .preview-name {
+  font-family: Georgia, serif;
+  font-size: 16px;
+  margin-top: 16px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  #goods {
+    padding: 18px;
+  }
+
+  #goods .goods {
+    gap: 20px 12px;
+  }
+
+  #goods .product strong {
+    font-size: 13px;
+  }
+
+  #goods .product small {
+    font-size: 9px;
+    letter-spacing: .3px;
+  }
+
+  #goods .product-status {
+    font-size: 10px;
+  }
+}
+
+</style>
+
+<script>
+
+(() => {
+
+  const panel = document.getElementById('goods');
+  const grid = panel.querySelector('.goods');
+
+  const products = [
+    {
+      name: 'Little Room Postcard',
+      image: 'little-room-postcard.jpg',
+      category: ['Postcard', '엽서', '明信片'],
+      concept: false
+    },
+    {
+      name: 'Read Books Postcard',
+      image: 'read-books-postcard.jpg',
+      category: ['Postcard', '엽서', '明信片'],
+      concept: false
+    },
+    {
+      name: 'Little Room Memo Pad',
+      image: 'little-room-memo-pad.jpg',
+      category: ['Stationery', '메모지', '便签本'],
+      concept: true
+    },
+    {
+      name: 'Reading Stickers',
+      image: 'reading-stickers.jpg',
+      category: ['Sticker Set', '스티커 세트', '贴纸套装'],
+      concept: true
+    },
+    {
+      name: 'Bookroom Tote',
+      image: 'bookroom-tote.jpg',
+      category: ['Canvas Bag', '캔버스백', '帆布包'],
+      concept: true
+    },
+    {
+      name: 'Teddy Tote',
+      image: 'teddy-tote.jpg',
+      category: ['Canvas Bag', '캔버스백', '帆布包'],
+      concept: true
+    }
+  ];
+
+  const translations = {
+    en: {
+      intro: 'Little objects for everyday awareness.',
+      concept: 'Design concept',
+      note: 'More little things are growing...',
+      contact: 'Product & Partnership Inquiries ↗',
+      index: 0
+    },
+    ko: {
+      intro: '일상의 작은 순간을 위한 소품들.',
+      concept: '제품 디자인 콘셉트',
+      note: '더 많은 작은 물건들을 준비하고 있어요.',
+      contact: '제품 및 입점·협업 문의 ↗',
+      index: 1
+    },
+    zh: {
+      intro: '为日常感知而设计的小物。',
+      concept: '产品设计概念',
+      note: '更多小小的事物正在生长……',
+      contact: '产品及商务合作咨询 ↗',
+      index: 2
+    }
+  };
+
+  grid.innerHTML = '';
+
+  const paragraphs = panel.querySelectorAll('p');
+  const intro = paragraphs[0];
+  const note = paragraphs[paragraphs.length - 1];
+  const contact = panel.querySelector('a.link');
+
+  note.classList.add('collection-note');
+
+  const collection = document.createElement('div');
+  collection.className = 'collection-number';
+  collection.textContent = 'COLLECTION 001';
+  grid.before(collection);
+
+  const preview = document.createElement('div');
+  preview.id = 'goods-preview';
+  preview.hidden = true;
+
+  preview.innerHTML = `
+    <button class="preview-close"
+            aria-label="Close image">×</button>
+    <img alt="">
+    <div class="preview-name"></div>
+  `;
+
+  panel.appendChild(preview);
+
+  let previousFocus = null;
+
+  function closePreview() {
+    preview.hidden = true;
+    if (previousFocus) previousFocus.focus();
+  }
+
+  preview.querySelector('.preview-close')
+    .addEventListener('click', closePreview);
+
+  preview.addEventListener('click', event => {
+    if (event.target === preview) closePreview();
+  });
+
+  panel.addEventListener('cancel', event => {
+    if (!preview.hidden) {
+      event.preventDefault();
+      closePreview();
+    }
+  });
+
+  panel.addEventListener('close', () => {
+    preview.hidden = true;
+  });
+
+  function showPreview(product, button) {
+    previousFocus = button;
+    const img = preview.querySelector('img');
+    img.src = product.image;
+    img.alt = product.name;
+    preview.querySelector('.preview-name')
+      .textContent = product.name;
+    preview.hidden = false;
+    preview.querySelector('.preview-close').focus();
+  }
+
+  products.forEach(product => {
+
+    const item = document.createElement('div');
+    item.className = 'product';
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'product-photo';
+    button.setAttribute(
+      'aria-label', 'View ' + product.name
+    );
+
+    const image = document.createElement('img');
+    image.src = product.image;
+    image.alt = product.name;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+
+    button.appendChild(image);
+
+    button.addEventListener('click', () => {
+      showPreview(product, button);
+    });
+
+    const name = document.createElement('strong');
+    name.textContent = product.name;
+
+    const category = document.createElement('small');
+    category.className = 'product-category';
+
+    item.append(button, name, category);
+
+    if (product.concept) {
+      const status = document.createElement('span');
+      status.className = 'product-status';
+      item.appendChild(status);
+    }
+
+    grid.appendChild(item);
+
+  });
+
+  function updateGoodsLanguage() {
+
+    let lang = 'en';
+
+    if (document.getElementById('btn-ko')
+        ?.classList.contains('active')) {
+      lang = 'ko';
+    } else if (document.getElementById('btn-zh')
+        ?.classList.contains('active') ||
+        document.getElementById('btn-cn')
+        ?.classList.contains('active')) {
+      lang = 'zh';
+    }
+
+    const copy = translations[lang];
+
+    intro.textContent = copy.intro;
+    note.textContent = copy.note;
+
+    if (contact) contact.textContent = copy.contact;
+
+    grid.querySelectorAll('.product')
+      .forEach((item, i) => {
+
+        item.querySelector('.product-category')
+          .textContent = products[i].category[copy.index];
+
+        const status = item.querySelector('.product-status');
+
+        if (status) {
+          status.textContent = copy.concept;
+        }
+
+      });
+
+  }
+
+  const observer = new MutationObserver(
+    updateGoodsLanguage
+  );
+
+  const languages = document.querySelector('.languages');
+
+  if (languages) {
+    observer.observe(languages, {
+      attributes: true,
+      attributeFilter: ['class', 'aria-pressed'],
+      subtree: true
+    });
+  }
+
+  updateGoodsLanguage();
+
+  console.info('LoLN V.019 — The Little Goods Collection');
+
+})();
+
+</script>
+
+<!-- End of V.019 -->
 </html>
