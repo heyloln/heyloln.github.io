@@ -3389,4 +3389,61 @@ img[src$="icon-coffee.png"] {
 </script>
 
 <!-- End of V.019 -->
+
+<!-- LoLN V.020 — Collection Refinement -->
+
+<style>
+
+/* Full-bleed product photography */
+
+#goods .product-photo {
+  aspect-ratio: 4 / 3;
+  background: transparent;
+  padding: 0;
+  overflow: hidden;
+}
+
+#goods .product-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Collection arrangement */
+
+/* Little Room Postcard */
+#goods .product:nth-child(1) {
+  order: 1;
+}
+
+/* Bookroom Tote */
+#goods .product:nth-child(5) {
+  order: 2;
+}
+
+/* Little Room Memo Pad */
+#goods .product:nth-child(3) {
+  order: 3;
+}
+
+/* Teddy Tote */
+#goods .product:nth-child(6) {
+  order: 4;
+}
+
+/* Read Books Postcard */
+#goods .product:nth-child(2) {
+  order: 5;
+}
+
+/* Reading Stickers */
+#goods .product:nth-child(4) {
+  order: 6;
+}
+
+</style>
+
+<!-- End of V.020 -->
 </html>
