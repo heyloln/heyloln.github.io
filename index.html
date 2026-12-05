@@ -2880,4 +2880,63 @@ console.info(
 </style>
 
 <!-- End of V.016 -->
+
+<!-- LoLN V.017 — Visual Consistency -->
+
+<style>
+
+/* Remove unwanted pointer focus rings */
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible),
+[role="button"]:focus:not(:focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Preserve keyboard accessibility */
+
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid #40271C !important;
+  outline-offset: 3px;
+}
+
+/* Consistent touch-device rendering */
+
+@media (hover: none) and (pointer: coarse) {
+
+  button,
+  a,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+}
+
+/* Original handwritten popup icons */
+
+img[src$="icon-bag.png"],
+img[src$="icon-book.png"],
+img[src$="icon-letter.png"],
+img[src$="icon-coffee.png"] {
+
+  -webkit-filter:
+    drop-shadow(0.45px 0 0 #40271C)
+    drop-shadow(-0.45px 0 0 #40271C)
+    drop-shadow(0 0.45px 0 #40271C)
+    drop-shadow(0 -0.45px 0 #40271C) !important;
+
+  filter:
+    drop-shadow(0.45px 0 0 #40271C)
+    drop-shadow(-0.45px 0 0 #40271C)
+    drop-shadow(0 0.45px 0 #40271C)
+    drop-shadow(0 -0.45px 0 #40271C) !important;
+
+}
+
+</style>
+
+<!-- End of V.017 -->
 </html>
